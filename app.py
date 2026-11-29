@@ -11,11 +11,11 @@ ROOT=Path(__file__).resolve().parent
 R=ROOT/'results'
 st.set_page_config(page_title='Beyond the Score | Football Intelligence',page_icon='⚽',layout='wide')
 st.markdown('''<style>
-.block-container {max-width: 1280px; padding-top: 5rem;}
+.block-container {max-width: 1280px; padding-top: 6rem;}
 [data-testid="stMetric"] {border:1px solid rgba(128,128,128,.25);border-radius:12px;padding:14px;}
 .smallnote {font-size:0.85rem;opacity:.75;}
 </style>''',unsafe_allow_html=True)
-st.caption('FOOTBALL INTELLIGENCE  /  EURO 2024')
+st.caption('BEYOND THE SCORE  /  FOOTBALL INTELLIGENCE  /  EURO 2024')
 st.title('Beyond the Score')
 st.subheader('Measure the game, not just the goals.')
 st.write('A football analytics lab for exploring model-attributed contributions, comparing positional peers, and replaying the turning points of Euro 2024.')
@@ -78,7 +78,7 @@ def player_action_values(player_matches, event_data, who):
     valid=player_matches.loc[(player_matches.minutes>0)&(player_matches.player_id==who.player_id)&(player_matches.team==who.team),keys].drop_duplicates()
     ev=event_data.dropna(subset=['player_id']).merge(valid,on=keys,how='inner').copy()
     goal=ev['is_goal'].astype(str).str.strip().str.lower().isin(['true','1','1.0'])
-    ev['Action']=ev.event.fillna('Unknown').astype(str)
+    ev['Action']=ev.event.fillna('Unknown').astype(str).replace({'Dribble':'Incomplete dribble','Pass':'Progressive pass','Carry':'Progressive carry'})
     ev.loc[goal,'Action']='Goal event'
     ev.loc[(~goal)&(ev.Action=='Shot'),'Action']='Non-goal shot'
     out=ev.groupby('Action',as_index=False).agg(wpa=('wpa','sum'),Events=('wpa','size'))
@@ -106,12 +106,12 @@ col1.metric('Matches analysed',len(m));col2.metric('Players with minutes',len(p)
 base_loss=evals['baseline']['log_loss'];enh_loss=evals['enhanced']['log_loss']
 col3.metric('Model test log loss',f'{enh_loss:.3f}',delta=f'{enh_loss-base_loss:+.3f} vs baseline',delta_color='inverse')
 st.caption('Held-out tournament evaluation: probabilities are assessed on five-minute snapshots, not independent matches. Explore Methodology for validation and limitations.')
-tabs=st.tabs(['Player rankings','Player comparison','Match replay','Methodology'])
+tabs=st.tabs(['Overview','Player rankings','Player comparison','Match replay','Methodology'])
 
 def action_diagnostics(event_data):
     z=event_data.copy()
     goal=z['is_goal'].astype(str).str.strip().str.lower().isin(['true','1','1.0'])
-    z['Action']=z.event.fillna('Unknown').astype(str)
+    z['Action']=z.event.fillna('Unknown').astype(str).replace({'Dribble':'Incomplete dribble','Pass':'Progressive pass','Carry':'Progressive carry'})
     z.loc[goal,'Action']='Goal event'
     z.loc[(~goal)&(z.Action=='Shot'),'Action']='Non-goal shot'
     z['WPA (pp)']=100*z.wpa
@@ -138,7 +138,65 @@ def view_table(df):
         'goal_wpa_per90':'Goal-event WPA / 90 (pp)','position_percentile':'Non-goal positional percentile',
         'waa':'WAA proxy','xg_assisted_per90':'xG assisted / 90','teammate_uplift':'On/off xG diff / 90'}).round(2)
 
+def overview_summary(players, evaluations):
+    reference=players.loc[(players.minutes>=180)&players.position.isin(['Defender','Midfielder','Forward'])].copy()
+    position_order=['Defender','Midfielder','Forward']
+    rankings=[]
+    for label,metric in [('Total WPA / 90','wpa_per90'),('Non-goal WPA / 90','non_goal_wpa_per90')]:
+        top=reference.dropna(subset=[metric]).nlargest(10,metric)
+        for pos in position_order:
+            rankings.append({'Ranking':label,'Position':pos,'Players':int(top.position.eq(pos).sum())})
+    return reference,pd.DataFrame(rankings),100*(evaluations['enhanced']['accuracy']-evaluations['baseline']['accuracy'])
+
 with tabs[0]:
+    st.header('Discover the value beyond goals')
+    st.write('Goals and assists tell only part of the story. Beyond the Score explores whether selected on-ball actions contain additional information about match outcomes, and how those actions can help analysts compare players.')
+    st.caption('For analysts, scouts and football fans: an exploratory decision-support tool, not a stand-alone player recruitment or talent rating system.')
+    reference,composition,accuracy_delta=overview_summary(p,evals)
+    st.subheader('What we learned from Euro 2024')
+    a,b,c=st.columns(3)
+    a.metric('Test accuracy',f"{evals['enhanced']['accuracy']:.2%}",f'{accuracy_delta:+.2f} pp vs baseline')
+    base=evals['baseline']['log_loss'];enh=evals['enhanced']['log_loss']
+    b.metric('Test log loss',f'{enh:.3f}',f'{enh-base:+.3f} vs baseline',delta_color='inverse')
+    c.metric('Eligible outfield players',len(reference),help='At least 180 nominal regulation minutes.')
+    st.caption('Prediction quality measured on held-out five-minute match snapshots. Stronger predictions do not establish causal individual contributions.')
+    if len(reference)>=10:
+        left,right=st.columns([1.25,1])
+        with left:
+            st.markdown('**Who rises when goal-event credits are excluded?**')
+            chart=px.bar(composition,x='Ranking',y='Players',color='Position',barmode='stack',
+                color_discrete_map={'Defender':'#28B8A7','Midfielder':'#6FA8F0','Forward':'#E3AE61'},
+                category_orders={'Ranking':['Total WPA / 90','Non-goal WPA / 90'],'Position':['Defender','Midfielder','Forward']})
+            chart.update_layout(height=315,margin=dict(t=15,l=0,r=0,b=10),xaxis_title=None,legend=dict(orientation='h',y=-.18),yaxis=dict(range=[0,10],dtick=2,title='Top 10 players'))
+            st.plotly_chart(chart,use_container_width=True)
+        with right:
+            st.markdown('**Standout observed profiles**')
+            leader=reference.sort_values('non_goal_wpa_per90',ascending=False).iloc[0]
+            creator=reference.sort_values('xg_assisted_per90',ascending=False).iloc[0]
+            st.metric(f'{leader.player} · non-goal WPA / 90',f'{leader.non_goal_wpa_per90*100:.2f} pp')
+            st.caption(f'{leader.team} · {leader.position} · {leader.minutes:.0f} minutes')
+            st.metric(f'{creator.player} · xG assisted / 90',f'{creator.xg_assisted_per90:.3f}')
+            st.caption(f'{creator.team} · {creator.position} · {creator.minutes:.0f} minutes')
+        st.caption('Top-ten composition and leaders use the same fixed 180-minute outfield reference. Non-goal WPA excludes the full update from goal events; it does not re-simulate a match without goals.')
+    st.subheader('Explore the platform')
+    cards=st.columns(3)
+    for col,(name,desc) in zip(cards,[
+        ('01 · Player rankings','Filter by team and position; compare total and non-goal WPA, positional benchmarks and chance creation.'),
+        ('02 · Player comparison','Compare positional peers, investigate action-level contributions, and check teammate xG exposure.'),
+        ('03 · Match replay','Explore win, draw and loss probabilities and the events behind the largest modelled changes.')]):
+        with col:
+            st.markdown(f'**{name}**')
+            st.write(desc)
+    st.subheader('How the model works')
+    steps=st.columns(3)
+    for col,(name,desc) in zip(steps,[('Historical events','World Cups 2018 and 2022 and Euro 2020.'),('Machine learning','Regularised multinomial logistic regression estimates regulation-time win/draw/loss probabilities.'),('Action attribution','Compare probabilities immediately before and after each selected event, with time held constant.')]):
+        with col:
+            st.markdown(f'**{name}**')
+            st.write(desc)
+    st.info('Interpretation matters: team context, opponents and tactical roles influence rankings. See Methodology for validation, event-sign diagnostics and limitations.')
+    st.caption('Data: StatsBomb Open Data. Independent educational analysis.')
+
+with tabs[1]:
     st.header('Who contributed most?')
     reference=p[(p.minutes>=180)&p.position.isin(['Defender','Midfielder','Forward'])]
     if len(reference)>=10:
@@ -176,7 +234,7 @@ with tabs[0]:
         st.dataframe(view_table(f),hide_index=True,use_container_width=True)
         st.download_button('Download filtered player data',f.to_csv(index=False),'player_ranking.csv','text/csv')
 
-with tabs[1]:
+with tabs[2]:
     st.header('Player profile & peer comparison')
     eligible=p[(p.minutes>=45)&(~p.position.isin(['Goalkeeper','Unknown']))].copy()
     if eligible.empty:st.info('Not enough player minutes.')
@@ -260,7 +318,7 @@ with tabs[1]:
         z['Match']=z.home+' vs '+z.away;z['WPA (pp)']=z.wpa*100
         st.plotly_chart(px.bar(z,x='Match',y='WPA (pp)',hover_data=['minutes','goals']),use_container_width=True)
 
-with tabs[2]:
+with tabs[3]:
     st.header('Replay the turning points')
     mm=m.sort_values(['date','match_id']).reset_index(drop=True)
     midx=st.selectbox('Select a match',mm.index,format_func=lambda i:f"{mm.loc[i,'date']} · {mm.loc[i,'home']} vs {mm.loc[i,'away']}");mr=mm.loc[midx];mid=mr.match_id
@@ -280,9 +338,17 @@ with tabs[2]:
         zz=z[['minute','player','team','event','wpa']].copy();zz.wpa*=100
         col.dataframe(zz.rename(columns={'wpa':'WPA (pp)'}).round(2),hide_index=True,use_container_width=True)
 
-with tabs[3]:
+with tabs[4]:
     st.header('Is the model reliable?')
     st.write('Training: World Cups 2018 and 2022 and Euro 2020. Test: Euro 2024 only. Each training/evaluation row is a five-minute snapshot before the final regulation-time result. No final-match statistics enter the features.')
+    with st.expander('Model specification: inputs, target and validation'):
+        st.markdown('''- **Target:** regulation-time home-side win, draw or away-side win, excluding extra time and shoot-outs.
+- **Algorithm:** L2-regularised multinomial logistic regression, with standardised features and fixed C = 0.3. Predictions are averaged across mirrored home/away representations to avoid an artificial home advantage.
+- **Baseline:** nominal match time, signed and absolute goal difference, and their time interactions.
+- **Enhanced:** additionally uses cumulative differences in shot xG, successful progressive actions, selected ball regains and losses, each with a time interaction.
+- **Progressive action:** completed pass or carry advancing at least 10 StatsBomb coordinate units and ending at x >= 60.
+- **Validation:** historical tournaments for fitting, Euro 2024 for testing. The five-minute observations span nominal minutes 0 to 85; snapshots from a match share its final outcome and are not independent.
+- **Action attribution:** differences between the model probabilities before and after selected events, holding time constant.''')
     comparison=pd.DataFrame([{'Model':'Score + time baseline',**evals['baseline']},{'Model':'Enhanced event-state model',**evals['enhanced']}])
     st.dataframe(comparison.round(4),hide_index=True,use_container_width=True)
     st.caption('Lower log loss and multiclass Brier score are better; higher accuracy is better. Snapshots within a match are correlated.')
@@ -292,7 +358,7 @@ with tabs[3]:
     st.write('Predicting the match outcome and estimating the value of an individual action are different tasks. Better held-out prediction does not establish that the signed event attributions are valid causal effects.')
     audit=action_diagnostics(events)
     st.dataframe(audit.round(3),hide_index=True,use_container_width=True)
-    st.caption('All model-scored events in the held-out tournament, including unattributed actions. Shares use the acting team’s win probability; exact-zero changes count in neither share.')
+    st.caption('All model-scored events in the held-out tournament, including unattributed actions. Shares use the acting team’s win probability; near-zero changes count in neither share. Passes and carries are selected progressive actions; the dribble category includes only incomplete dribbles. Negative goal events include own goals against the acting team.')
     recovery=audit[audit.Action=='Ball Recovery']
     if not recovery.empty and recovery.iloc[0]['Mean WPA (pp)']<0:
         st.warning('The model associates recorded ball recoveries with lower win probability on average. Recoveries enter the regression as positive increments to the cumulative count; the learned association is not constrained to be positive. This may reflect match state, pressure, or omitted variables. Do not interpret it as evidence that winning the ball is harmful.')
@@ -315,3 +381,4 @@ with tabs[3]:
     st.write('Missing shot xG values (treated as zero; inspect before publication):',evals['missing_xg_events'])
     st.write('Competition coverage:',evals['coverage'])
     st.caption('Data source: StatsBomb Open Data. Prior action-valuation research: Decroos et al., VAEP (2019/2020). Models and rankings are independently developed educational analyses.')
+    st.markdown('**AI assistance:** ChatGPT supported project specification, Python and Streamlit implementation, interpretation and iterative interface revisions. Real-data execution and deployment were carried out by the project author. Model limitations and remaining validation requirements are documented here.')

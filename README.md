@@ -1,6 +1,16 @@
 # Beyond the Score | Football Intelligence
 
-**Status:** runnable project scaffold, not a finished empirical study. The pipeline passed a synthetic smoke test. Real StatsBomb files could not be downloaded in the authoring environment, and Streamlit was not installed there. Run the notebook, inspect the real outputs and test the site before submitting. No fake rankings or model scores are included.
+**Status:** deployed educational prototype using real StatsBomb Open Data, with results generated in Google Colab. The Streamlit site includes player rankings, peer comparison, match replay, an overview of findings and methodological diagnostics. The model was trained on 179 historical matches and evaluated on 51 Euro 2024 matches. It is an exploratory tool, not a validated causal player-valuation or recruitment model. The latest interface changes require a final end-to-end deployment check.
+
+**Live app:** https://beyond-the-score.streamlit.app/
+
+## Key results
+
+On Euro 2024 five-minute snapshots, the score-and-time baseline achieved 55.01% accuracy, 0.8987 log loss and 0.5416 multiclass Brier score. The enhanced model achieved 61.66%, 0.8420 and 0.5039 respectively. These improvements are descriptive: snapshots within a match are correlated. Non-goal WPA excludes entire goal-event credits rather than rerunning the match with no goals. The model attributes negative values to many recorded ball recoveries and interceptions; this is a learned predictive association, not evidence that these actions are harmful.
+
+## AI assistance
+
+ChatGPT supported specification, implementation, interpretation and iterative UI changes. The project author executed the real-data notebook, deployed the app, and reviewed the resulting site. The code and outputs should be interpreted in light of the methodological limitations below.
 
 ## Start here (Google Colab, recommended)
 
@@ -39,7 +49,7 @@ Deployment documentation: https://docs.streamlit.io/deploy/streamlit-community-c
 
 - `SPECIFICATION.md`: the project specification, including intended audience, metrics, acceptance criteria and scope.
 - `build.py`: downloader, event replay, ML training, evaluation, and exports.
-- `app.py`: Streamlit UI (English), with rankings, player profile/peer comparison, match replay, and methodology.
+- `app.py`: Streamlit UI (English), with overview, rankings, player profile/peer comparison, match replay, and methodology.
 - `test_pipeline.py`: synthetic end-to-end smoke test (not real empirical data).
 - `requirements.txt`: runtime dependencies.
 - `.streamlit/config.toml`: visual theme.
@@ -52,7 +62,7 @@ Deployment documentation: https://docs.streamlit.io/deploy/streamlit-community-c
 - Train: World Cup 2018, Euro 2020, World Cup 2022. Test/report: Euro 2024 only. Query the actual match lists instead of assuming counts.
 - Target: home-side win, draw, away-side win at the end of regulation time, including stoppage time; exclude extra time and penalty shoot-outs. Tournament home/away sides are labels, not home-field advantage; predictions are symmetrised.
 - Snapshots every five nominal minutes (0 to 85). Each snapshot uses only events that occurred before it. This preserves the temporal split and avoids final-score leakage. Snapshot outcomes within a match are correlated.
-- Events are replayed in index order. Own-goal pairs are deduplicated and reconstructed scores are compared with metadata for matches without extra time/shoot-outs. This check has not yet been executed on the full real dataset.
+- Events are replayed in index order. Own-goal pairs are deduplicated and reconstructed scores are compared with metadata for matches without extra time/shoot-outs. The pipeline raises an error if this score check fails; the real-data run completed. It is not a full independent audit of every raw event.
 - For each team, accumulate goals, shot xG, successful progressive passes/carries, selected ball regains and losses. A progressive action here advances at least 10 StatsBomb coordinate units and ends at x>=60. This is a project-specific definition, not an official universal definition. Missing shot xG is zero-filled and counted; inspect the count.
 - Compare an L2-regularized multinomial logistic regression (score/time baseline) with an enhanced model using cumulative event differences and time interactions. C=0.3 is fixed before testing; do not tune using Euro 2024. The enhanced model is used for attribution, even if it is worse than the baseline; the app visibly warns if so. A worse model warrants refinement using training-only validation and caution in interpretation.
 
