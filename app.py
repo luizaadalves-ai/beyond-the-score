@@ -31,7 +31,35 @@ if missing:
 def load():
     tables={f[:-4]:pd.read_csv(R/f) for f in required if f.endswith('.csv')}
     return tables,json.loads((R/'evaluation.json').read_text())
-d,evals=load();p=d['players'];pm=d['player_matches'];m=d['matches'];events=d['events'];links=d['links'];curve=d['timeline']
+d,evals=load();p=d['players'].copy();pm=d['player_matches'];m=d['matches'];events=d['events'];links=d['links'];curve=d['timeline']
+
+def add_action_breakdown(players, player_matches, event_data):
+    # Match the original aggregation: only appearances with positive nominal minutes.
+    keys=['match_id','team','player_id']
+    valid=player_matches.loc[player_matches.minutes>0,keys].drop_duplicates()
+    ev=event_data.dropna(subset=['player_id']).merge(valid,on=keys,how='inner')
+    goal=ev['is_goal'].astype(str).str.strip().str.lower().isin(['true','1','1.0'])
+    ev=ev.assign(goal_wpa=ev.wpa.where(goal,0.0),
+                 non_goal_wpa=ev.wpa.where(~goal,0.0))
+    breakdown=ev.groupby(['player_id','team'],as_index=False)[['goal_wpa','non_goal_wpa']].sum()
+    out=players.merge(breakdown,on=['player_id','team'],how='left')
+    out[['goal_wpa','non_goal_wpa']]=out[['goal_wpa','non_goal_wpa']].fillna(0.0)
+    out['non_goal_wpa_per90']=90*out.non_goal_wpa/out.minutes.replace(0,np.nan)
+    out['goal_wpa_per90']=90*out.goal_wpa/out.minutes.replace(0,np.nan)
+    out['wpa_breakdown_error']=(out.wpa-out.goal_wpa-out.non_goal_wpa).abs()
+    # Percentile uses a fixed benchmark, unaffected by dashboard filters.
+    out['position_percentile']=np.nan
+    for pos in ['Defender','Midfielder','Forward']:
+        idx=out.index[(out.position==pos)&(out.minutes>=180)]
+        if len(idx):
+            vals=out.loc[idx,'non_goal_wpa_per90']
+            out.loc[idx,'position_percentile']=100*(vals.rank(method='average')-.5)/len(vals)
+    return out
+
+p=add_action_breakdown(p,pm,events)
+if p.wpa_breakdown_error.max()>1e-8:
+    st.error('Action breakdown does not reconcile with the original player totals. Please check the source exports.')
+    st.stop()
 logo=ROOT/'assets'/'statsbomb-logo.png'
 with st.sidebar:
     st.header('Dataset')
@@ -46,16 +74,20 @@ with st.sidebar:
 col1,col2,col3=st.columns(3)
 col1.metric('Matches analysed',len(m));col2.metric('Players with minutes',len(p));col3.metric('Model test log loss',f"{evals['enhanced']['log_loss']:.3f}")
 tabs=st.tabs(['Player rankings','Player comparison','Match replay','Methodology'])
-metric_options={'WPA / 90 (percentage points)':'wpa_per90','WPA total (percentage points)':'wpa','Wins above average (proxy)':'waa',
+metric_options={'Non-goal WPA / 90 (percentage points)':'non_goal_wpa_per90',
+                'WPA / 90 (percentage points)':'wpa_per90','WPA total (percentage points)':'wpa',
+                'Non-goal WPA percentile within position':'position_percentile','Wins above average (proxy)':'waa',
                 'xG assisted / 90':'xg_assisted_per90','Teammate xG on/off difference':'teammate_uplift'}
 
 def fmt(v,unit=1,digits=2):
     return 'N/A' if pd.isna(v) else f'{v*unit:,.{digits}f}'
 def view_table(df):
-    f=df[['player','team','position','minutes','goals','wpa','wpa_per90','waa','xg_assisted_per90','teammate_uplift']].copy()
-    f[['wpa','wpa_per90']]*=100
+    f=df[['player','team','position','minutes','goals','wpa','wpa_per90','non_goal_wpa_per90','goal_wpa_per90','position_percentile','waa','xg_assisted_per90','teammate_uplift']].copy()
+    f[['wpa','wpa_per90','non_goal_wpa_per90','goal_wpa_per90']]*=100
     return f.rename(columns={'player':'Player','team':'Team','position':'Position','minutes':'Minutes','goals':'Goals',
-        'wpa':'WPA total (pp)','wpa_per90':'WPA / 90 (pp)','waa':'WAA proxy','xg_assisted_per90':'xG assisted / 90','teammate_uplift':'On/off xG diff / 90'}).round(2)
+        'wpa':'WPA total (pp)','wpa_per90':'WPA / 90 (pp)','non_goal_wpa_per90':'Non-goal WPA / 90 (pp)',
+        'goal_wpa_per90':'Goal-event WPA / 90 (pp)','position_percentile':'Non-goal positional percentile',
+        'waa':'WAA proxy','xg_assisted_per90':'xG assisted / 90','teammate_uplift':'On/off xG diff / 90'}).round(2)
 
 with tabs[0]:
     st.header('Who contributed most?')
@@ -63,16 +95,24 @@ with tabs[0]:
     a,b,c=st.columns([1,1,1])
     teams=a.multiselect('National team',sorted(p.team.unique()))
     positions=b.multiselect('Position', ['Defender','Midfielder','Forward'],default=['Defender','Midfielder','Forward'])
-    mins=c.slider('Minimum minutes',0,630,90,step=15)
+    mins=c.slider('Minimum minutes',0,630,180,step=15)
+    st.caption('Default: 180 nominal minutes to limit small-sample extremes. Non-goal WPA excludes the full probability change of scoring events (including the shot xG update). The model is unchanged and still uses score as context.')
     label=st.selectbox('Rank by',list(metric_options));metric=metric_options[label]
     f=p[p.position.isin(positions)&(p.minutes>=mins)]
     if teams:f=f[f.team.isin(teams)]
     f=f.dropna(subset=[metric]).sort_values(metric,ascending=False)
     if f.empty: st.info('No players match these filters. Try lowering the minimum minutes or changing the metric.')
     else:
-        q=f.head(15).copy();q['value']=q[metric]*(100 if metric in ('wpa','wpa_per90') else 1);q['label']=q.player+' · '+q.team
-        fig=px.bar(q.sort_values('value'),x='value',y='label',orientation='h',color='position',labels={'value':label,'label':'','position':'Position'},hover_data=['minutes'])
+        q=f.head(15).copy();q['value']=q[metric]*(100 if metric in ('wpa','wpa_per90','non_goal_wpa_per90') else 1);q['label']=q.player+' · '+q.team
+        fig=px.bar(q,x='value',y='label',orientation='h',color='position',labels={'value':label,'label':'','position':'Position'},hover_data=['minutes','goals'],
+                   category_orders={'label':q['label'].tolist()},
+                   color_discrete_map={'Defender':'#28B8A7','Midfielder':'#6FA8F0','Forward':'#E3AE61'})
+        fig.update_yaxes(categoryorder='array',categoryarray=q['label'].tolist(),autorange='reversed')
         fig.update_layout(height=520,margin=dict(l=0,r=10,t=15,b=0),legend_title_text='Position');st.plotly_chart(fig,use_container_width=True)
+        if metric=='position_percentile':
+            st.caption('Fixed reference: all Euro 2024 players of the same position with at least 180 minutes. Missing below 180 minutes.')
+        if metric=='teammate_uplift':
+            st.caption('Only comparable partial-match appearances are used. Missing values mean insufficient on/off exposure, not zero impact.')
         st.dataframe(view_table(f),hide_index=True,use_container_width=True)
         st.download_button('Download filtered player data',f.to_csv(index=False),'player_ranking.csv','text/csv')
 
@@ -108,6 +148,12 @@ with tabs[1]:
             if values:
                 fig=px.bar(pd.DataFrame(values),x='Metric',y='Percentile',color='Player',barmode='group',range_y=[0,100]);fig.update_layout(height=360,margin=dict(t=10));st.plotly_chart(fig,use_container_width=True)
                 st.caption('Percentiles are based on Euro 2024 positional peers with at least 90 minutes. Higher is better; loss percentile is reversed.')
+        st.subheader('Beyond the goals: action-value breakdown')
+        b1,b2,b3=st.columns(3)
+        b1.metric('Non-goal WPA / 90 (pp)',fmt(r.non_goal_wpa_per90,100))
+        b2.metric('Goal-event WPA / 90 (pp)',fmt(r.goal_wpa_per90,100))
+        b3.metric('Non-goal positional percentile',fmt(r.position_percentile,1,1))
+        st.caption('The two WPA components sum to total WPA per 90. Non-goal WPA is an accounting breakdown of observed events, not a counterfactual prediction without goals. Percentile reference: same position, minimum 180 minutes.')
         st.subheader('How does this player create chances for others?')
         outgoing=links[(links.passer_id==r.player_id)&(links.team==r.team)]
         if not outgoing.empty:
@@ -117,7 +163,7 @@ with tabs[1]:
         if pd.notna(r.teammate_uplift):
             g=go.Figure(go.Bar(x=['Player on pitch','Player off pitch'],y=[r.teammate_xg_on_per90,r.teammate_xg_off_per90]));g.update_layout(yaxis_title='Other teammates’ xG per 90',height=280,margin=dict(t=10));st.plotly_chart(g,use_container_width=True)
             st.caption(f'Eligible appearances: {r.on_minutes:.0f} on-pitch vs {r.off_minutes:.0f} off-pitch nominal minutes. This is an association, not a causal effect.')
-        else:st.info('Not enough comparable on/off minutes. At least 45 minutes in each condition are required.')
+        else:st.info(f'Not enough comparable on/off minutes: {r.on_minutes:.0f} eligible on / {r.off_minutes:.0f} eligible off. Only appearances with at least 10 minutes in each condition count; at least 45 aggregate minutes per condition are required.')
         st.subheader('Match-by-match contribution')
         z=pm[(pm.player_id==r.player_id)&(pm.team==r.team)].merge(m[['match_id','home','away','date']],on='match_id').sort_values('date')
         z['Match']=z.home+' vs '+z.away;z['WPA (pp)']=z.wpa*100
@@ -152,6 +198,8 @@ with tabs[3]:
     c=d['calibration'];fig=go.Figure();fig.add_trace(go.Scatter(x=[0,1],y=[0,1],name='Perfect calibration',line=dict(dash='dot')));fig.add_trace(go.Scatter(x=c.predicted,y=c.observed,mode='lines+markers',name='Enhanced model',text=c.n,hovertemplate='Predicted %{x:.2f}<br>Observed %{y:.2f}<br>States %{text}<extra></extra>'));fig.update_layout(xaxis_title='Mean estimated home-side win probability',yaxis_title='Observed home-side win frequency',xaxis_range=[0,1],yaxis_range=[0,1],height=360,margin=dict(t=10));st.plotly_chart(fig,use_container_width=True)
     st.subheader('Metric definitions')
     st.markdown('''**WPA:** change in estimated team win probability after a selected event, holding time constant. Sum over a player's events; multiply by 100 for percentage points. Progressive completed passes/carries, regains, selected losses, shots and goals are modelled. This is a model attribution, not an isolated causal contribution.
+
+**Non-goal WPA:** sum of the WPA of events not marked as goals, divided by nominal minutes and scaled to 90. The entire goal-event probability change (including the associated shot xG update) is excluded. It is not a simulation of a match without goals; score and goal-related context remain in the trained model. The non-goal positional percentile ranks this rate against same-position players with at least 180 minutes.
 
 **WAA proxy:** total WPA minus the minutes-adjusted, leave-one-out mean WPA rate for positional peers (at least 90 minutes). It represents relative modelled win-probability units, not observed additional wins or a counterfactual replacement model.
 
