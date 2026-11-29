@@ -11,14 +11,14 @@ ROOT=Path(__file__).resolve().parent
 R=ROOT/'results'
 st.set_page_config(page_title='Beyond the Score | Football Intelligence',page_icon='⚽',layout='wide')
 st.markdown('''<style>
-.block-container {max-width: 1280px; padding-top: 4rem;}
+.block-container {max-width: 1280px; padding-top: 5rem;}
 [data-testid="stMetric"] {border:1px solid rgba(128,128,128,.25);border-radius:12px;padding:14px;}
 .smallnote {font-size:0.85rem;opacity:.75;}
 </style>''',unsafe_allow_html=True)
 st.caption('FOOTBALL INTELLIGENCE  /  EURO 2024')
 st.title('Beyond the Score')
 st.subheader('Measure the game, not just the goals.')
-st.write('Explore how observed on-ball actions change a machine-learning estimate of winning, compare players with positional peers, and examine the chances they create for teammates.')
+st.write('A football analytics lab for exploring model-attributed contributions, comparing positional peers, and replaying the turning points of Euro 2024.')
 required=['players.csv','player_matches.csv','events.csv','timeline.csv','matches.csv','links.csv','evaluation.json','calibration.csv']
 missing=[f for f in required if not (R/f).exists()]
 if missing:
@@ -102,8 +102,27 @@ with st.sidebar:
     st.caption('Independent educational project. No affiliation with clubs or StatsBomb.')
 
 col1,col2,col3=st.columns(3)
-col1.metric('Matches analysed',len(m));col2.metric('Players with minutes',len(p));col3.metric('Model test log loss',f"{evals['enhanced']['log_loss']:.3f}")
+col1.metric('Matches analysed',len(m));col2.metric('Players with minutes',len(p))
+base_loss=evals['baseline']['log_loss'];enh_loss=evals['enhanced']['log_loss']
+col3.metric('Model test log loss',f'{enh_loss:.3f}',delta=f'{enh_loss-base_loss:+.3f} vs baseline',delta_color='inverse')
+st.caption('Held-out tournament evaluation: probabilities are assessed on five-minute snapshots, not independent matches. Explore Methodology for validation and limitations.')
 tabs=st.tabs(['Player rankings','Player comparison','Match replay','Methodology'])
+
+def action_diagnostics(event_data):
+    z=event_data.copy()
+    goal=z['is_goal'].astype(str).str.strip().str.lower().isin(['true','1','1.0'])
+    z['Action']=z.event.fillna('Unknown').astype(str)
+    z.loc[goal,'Action']='Goal event'
+    z.loc[(~goal)&(z.Action=='Shot'),'Action']='Non-goal shot'
+    z['WPA (pp)']=100*z.wpa
+    # Small floating-point changes are treated as zero for the sign diagnostic.
+    z['negative']=z.wpa < -1e-10
+    z['positive']=z.wpa > 1e-10
+    out=z.groupby('Action',as_index=False).agg(Events=('wpa','size'),
+        Mean_WPA_pp=('WPA (pp)','mean'),Negative_share=('negative','mean'),Positive_share=('positive','mean'))
+    out[['Negative_share','Positive_share']]*=100
+    return out.rename(columns={'Mean_WPA_pp':'Mean WPA (pp)','Negative_share':'Negative (%)','Positive_share':'Positive (%)'}).sort_values('Events',ascending=False)
+
 metric_options={'Non-goal WPA / 90 (percentage points)':'non_goal_wpa_per90',
                 'WPA / 90 (percentage points)':'wpa_per90','WPA total (percentage points)':'wpa',
                 'Non-goal WPA percentile within position':'position_percentile','Wins above average (proxy)':'waa',
@@ -121,6 +140,17 @@ def view_table(df):
 
 with tabs[0]:
     st.header('Who contributed most?')
+    reference=p[(p.minutes>=180)&p.position.isin(['Defender','Midfielder','Forward'])]
+    if len(reference)>=10:
+        raw=reference.nlargest(10,'wpa_per90'); non=reference.nlargest(10,'non_goal_wpa_per90')
+        raw_f=int(raw.position.eq('Forward').sum());non_f=int(non.position.eq('Forward').sum())
+        lead=non.iloc[0]
+        st.markdown('**Tournament insight · minimum 180 minutes**')
+        a0,b0,c0=st.columns(3)
+        a0.metric('Eligible outfield players',len(reference))
+        b0.metric('Forwards in top 10',f'{non_f}/10',delta=f'{non_f-raw_f:+d} vs total WPA',delta_color='off')
+        c0.metric('Leading non-goal WPA / 90',f'{100*lead.non_goal_wpa_per90:.2f} pp')
+        st.caption(f'{lead.player} ({lead.team}) leads the non-goal ranking. Removing goal-event credits changes the accounting of observed actions, not the underlying prediction model.')
     st.caption('These metrics cover selected on-ball events. They are not an overall talent rating or a causal estimate of player ability. Goalkeepers are excluded from the ranking because saves are not modelled.')
     a,b,c=st.columns([1,1,1])
     teams=a.multiselect('National team',sorted(p.team.unique()))
@@ -184,8 +214,11 @@ with tabs[1]:
                         fill='toself',fillcolor=fill,line=dict(color=color,width=3),
                         hovertemplate='%{theta}: %{r:.1f} percentile<extra>%{fullData.name}</extra>'))
                 if fig.data:
-                    fig.update_layout(polar=dict(radialaxis=dict(visible=True,range=[0,100],tickvals=[0,25,50,75,100]),angularaxis=dict(direction='clockwise')),
-                        height=440,margin=dict(t=40,b=55,l=75,r=75),legend=dict(orientation='h',y=-.12))
+                    fig.update_layout(template='plotly_dark',paper_bgcolor='rgba(0,0,0,0)',
+                        font=dict(color='#E6EDF3'),polar=dict(bgcolor='#192634',
+                        radialaxis=dict(visible=True,range=[0,100],tickvals=[0,25,50,75,100],gridcolor='#526273',linecolor='#526273',tickfont=dict(color='#B5C4D1')),
+                        angularaxis=dict(direction='clockwise',gridcolor='#526273',linecolor='#526273',tickfont=dict(color='#E6EDF3'))),
+                        height=440,margin=dict(t=45,b=55,l=85,r=85),legend=dict(orientation='h',y=-.12))
                     st.plotly_chart(fig,use_container_width=True)
                     st.caption('Percentiles within position, using all Euro 2024 peers with at least 180 nominal minutes. Higher values indicate higher observed rates (or fewer selected losses), not necessarily greater skill. The profile includes correlated metrics and is not an overall rating.')
                 else:
@@ -240,9 +273,10 @@ with tabs[2]:
     for t in ee.loc[ee.is_goal.astype(str).str.strip().str.lower().isin(['true','1','1.0']),'minute'].unique():fig.add_vline(x=float(t),line_width=1,line_dash='dot',line_color='gray')
     fig.update_layout(xaxis_title='Nominal match minute',yaxis_title='Estimated probability (%)',yaxis_range=[0,100],height=430,hovermode='x unified',legend_orientation='h',margin=dict(t=15));st.plotly_chart(fig,use_container_width=True)
     st.caption('Dotted lines mark goals. At minute 45/90, stoppage events share the same nominal time. Probability is an estimate, not the known final outcome.')
+    st.caption('The model has no pre-match team-strength or player-identity inputs. At kick-off both teams receive the same win probability. Later differences come from observed match state.')
     a,b=st.columns(2)
     a.subheader('Biggest positive changes');b.subheader('Biggest negative changes')
-    for col,z in [(a,ee.nlargest(10,'wpa')),(b,ee.nsmallest(10,'wpa'))]:
+    for col,z in [(a,ee[ee.wpa>1e-10].nlargest(10,'wpa')),(b,ee[ee.wpa< -1e-10].nsmallest(10,'wpa'))]:
         zz=z[['minute','player','team','event','wpa']].copy();zz.wpa*=100
         col.dataframe(zz.rename(columns={'wpa':'WPA (pp)'}).round(2),hide_index=True,use_container_width=True)
 
@@ -254,6 +288,15 @@ with tabs[3]:
     st.caption('Lower log loss and multiclass Brier score are better; higher accuracy is better. Snapshots within a match are correlated.')
     if evals['enhanced']['log_loss']>=evals['baseline']['log_loss']:st.warning('The enhanced model did not beat the score/time baseline on held-out log loss. Treat action rankings as exploratory; do not claim improved prediction.')
     c=d['calibration'];fig=go.Figure();fig.add_trace(go.Scatter(x=[0,1],y=[0,1],name='Perfect calibration',line=dict(dash='dot')));fig.add_trace(go.Scatter(x=c.predicted,y=c.observed,mode='lines+markers',name='Enhanced model',text=c.n,hovertemplate='Predicted %{x:.2f}<br>Observed %{y:.2f}<br>States %{text}<extra></extra>'));fig.update_layout(xaxis_title='Mean estimated home-side win probability',yaxis_title='Observed home-side win frequency',xaxis_range=[0,1],yaxis_range=[0,1],height=360,margin=dict(t=10));st.plotly_chart(fig,use_container_width=True)
+    st.subheader('Prediction quality vs. action valuation')
+    st.write('Predicting the match outcome and estimating the value of an individual action are different tasks. Better held-out prediction does not establish that the signed event attributions are valid causal effects.')
+    audit=action_diagnostics(events)
+    st.dataframe(audit.round(3),hide_index=True,use_container_width=True)
+    st.caption('All model-scored events in the held-out tournament, including unattributed actions. Shares use the acting team’s win probability; exact-zero changes count in neither share.')
+    recovery=audit[audit.Action=='Ball Recovery']
+    if not recovery.empty and recovery.iloc[0]['Mean WPA (pp)']<0:
+        st.warning('The model associates recorded ball recoveries with lower win probability on average. Recoveries enter the regression as positive increments to the cumulative count; the learned association is not constrained to be positive. This may reflect match state, pressure, or omitted variables. Do not interpret it as evidence that winning the ball is harmful.')
+    st.caption('This sign audit is exploratory on Euro 2024, not a basis for tuning on the held-out test. Future models should validate changes on historical tournaments before testing on a new unseen competition.')
     st.subheader('Metric definitions')
     st.markdown('''**WPA:** change in estimated team win probability after a selected event, holding time constant. Sum over a player's events; multiply by 100 for percentage points. Progressive completed passes/carries, regains, selected losses, shots and goals are modelled. This is a model attribution, not an isolated causal contribution.
 
@@ -264,7 +307,8 @@ with tabs[3]:
 **Teammate impact:** non-penalty xG of shots directly assisted by a player, plus descriptive on/off difference in other teammates' non-penalty xG per 90 in appearances where the player had at least ten minutes on and off. At least 45 aggregate minutes in each condition required. These are associations, not causal effects.''')
     st.subheader('Limitations and data checks')
     st.markdown('''- The sample contains national-team tournament matches, not a full club season. Short samples create noisy rankings.
-- Score, time and cumulative events are contextual signals, not controlled interventions. Team strength, tactical role, opponents and substitution decisions confound estimates.
+- Score, time and cumulative events are contextual signals, not controlled interventions. Team strength, tactical role, opponents and substitution decisions confound estimates. No pre-match strength or lineup features enter the model.
+- Regression coefficients are unconstrained: an intuitively helpful event can receive a negative WPA. Prediction accuracy does not validate the causal value of individual events.
 - Off-ball actions, saves and most defensive actions are not modelled; goalkeepers are excluded from ranking. No tracking data or market values are used.
 - Minutes are nominal regulation minutes; extra time and shoot-outs are excluded. Stoppage-time events are included without adding minutes.
 - Position uses the starting/substitution role weighted by minutes. Tactical changes are not tracked.''')
