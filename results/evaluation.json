@@ -1,0 +1,24 @@
+{
+  "baseline": {
+    "accuracy": 0.5501089324618736,
+    "log_loss": 0.8987488657052176,
+    "brier_multiclass": 0.5415760474797621
+  },
+  "enhanced": {
+    "accuracy": 0.616557734204793,
+    "log_loss": 0.8419585486247797,
+    "brier_multiclass": 0.5039205336965792
+  },
+  "train_matches": 179,
+  "test_matches": 51,
+  "train_snapshots": 3222,
+  "test_snapshots": 918,
+  "coverage": {
+    "Euro 2020": 51,
+    "Euro 2024": 51,
+    "World Cup 2018": 64,
+    "World Cup 2022": 64
+  },
+  "missing_xg_events": 0,
+  "model": "L2-regularized multinomial logistic regression; fixed C=0.3; mirrored neutral-side probabilities"
+}

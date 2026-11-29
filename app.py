@@ -1,0 +1,167 @@
+"""Beyond the Score | Streamlit site. Run build.py first, then streamlit run app.py."""
+from pathlib import Path
+import json
+import numpy as np
+import pandas as pd
+import plotly.express as px
+import plotly.graph_objects as go
+import streamlit as st
+
+ROOT=Path(__file__).resolve().parent
+R=ROOT/'results'
+st.set_page_config(page_title='Beyond the Score | Football Intelligence',page_icon='⚽',layout='wide')
+st.markdown('''<style>
+.block-container {max-width: 1280px; padding-top: 2rem;}
+[data-testid="stMetric"] {border:1px solid rgba(128,128,128,.25);border-radius:12px;padding:14px;}
+.smallnote {font-size:0.85rem;opacity:.75;}
+</style>''',unsafe_allow_html=True)
+st.caption('FOOTBALL INTELLIGENCE  /  EURO 2024')
+st.title('Beyond the Score')
+st.subheader('Measure the game, not just the goals.')
+st.write('Explore how observed on-ball actions change a machine-learning estimate of winning, compare players with positional peers, and examine the chances they create for teammates.')
+required=['players.csv','player_matches.csv','events.csv','timeline.csv','matches.csv','links.csv','evaluation.json','calibration.csv']
+missing=[f for f in required if not (R/f).exists()]
+if missing:
+    st.warning('The real-data pipeline has not been run yet. No player scores are shown until it completes.')
+    st.code('python build.py --out results\nstreamlit run app.py',language='bash')
+    st.info('Open README.md for Colab instructions. The results are calculated from public StatsBomb data, not illustrative scores.')
+    st.stop()
+
+@st.cache_data
+def load():
+    tables={f[:-4]:pd.read_csv(R/f) for f in required if f.endswith('.csv')}
+    return tables,json.loads((R/'evaluation.json').read_text())
+d,evals=load();p=d['players'];pm=d['player_matches'];m=d['matches'];events=d['events'];links=d['links'];curve=d['timeline']
+logo=ROOT/'assets'/'statsbomb-logo.png'
+with st.sidebar:
+    st.header('Dataset')
+    st.caption('Men’s international football · UEFA Euro 2024 · regulation time only')
+    st.metric('Training matches',evals['train_matches'])
+    st.metric('Held-out matches',evals['test_matches'])
+    st.write('Data source: [StatsBomb Open Data](https://github.com/hudl/open-data).')
+    if logo.exists(): st.image(str(logo),width=160)
+    else: st.caption('Before public sharing, add the official StatsBomb logo as assets/statsbomb-logo.png (see README).')
+    st.caption('Independent educational project. No affiliation with clubs or StatsBomb.')
+
+col1,col2,col3=st.columns(3)
+col1.metric('Matches analysed',len(m));col2.metric('Players with minutes',len(p));col3.metric('Model test log loss',f"{evals['enhanced']['log_loss']:.3f}")
+tabs=st.tabs(['Player rankings','Player comparison','Match replay','Methodology'])
+metric_options={'WPA / 90 (percentage points)':'wpa_per90','WPA total (percentage points)':'wpa','Wins above average (proxy)':'waa',
+                'xG assisted / 90':'xg_assisted_per90','Teammate xG on/off difference':'teammate_uplift'}
+
+def fmt(v,unit=1,digits=2):
+    return 'N/A' if pd.isna(v) else f'{v*unit:,.{digits}f}'
+def view_table(df):
+    f=df[['player','team','position','minutes','goals','wpa','wpa_per90','waa','xg_assisted_per90','teammate_uplift']].copy()
+    f[['wpa','wpa_per90']]*=100
+    return f.rename(columns={'player':'Player','team':'Team','position':'Position','minutes':'Minutes','goals':'Goals',
+        'wpa':'WPA total (pp)','wpa_per90':'WPA / 90 (pp)','waa':'WAA proxy','xg_assisted_per90':'xG assisted / 90','teammate_uplift':'On/off xG diff / 90'}).round(2)
+
+with tabs[0]:
+    st.header('Who contributed most?')
+    st.caption('These metrics cover selected on-ball events. They are not an overall talent rating or a causal estimate of player ability. Goalkeepers are excluded from the ranking because saves are not modelled.')
+    a,b,c=st.columns([1,1,1])
+    teams=a.multiselect('National team',sorted(p.team.unique()))
+    positions=b.multiselect('Position', ['Defender','Midfielder','Forward'],default=['Defender','Midfielder','Forward'])
+    mins=c.slider('Minimum minutes',0,630,90,step=15)
+    label=st.selectbox('Rank by',list(metric_options));metric=metric_options[label]
+    f=p[p.position.isin(positions)&(p.minutes>=mins)]
+    if teams:f=f[f.team.isin(teams)]
+    f=f.dropna(subset=[metric]).sort_values(metric,ascending=False)
+    if f.empty: st.info('No players match these filters. Try lowering the minimum minutes or changing the metric.')
+    else:
+        q=f.head(15).copy();q['value']=q[metric]*(100 if metric in ('wpa','wpa_per90') else 1);q['label']=q.player+' · '+q.team
+        fig=px.bar(q.sort_values('value'),x='value',y='label',orientation='h',color='position',labels={'value':label,'label':'','position':'Position'},hover_data=['minutes'])
+        fig.update_layout(height=520,margin=dict(l=0,r=10,t=15,b=0),legend_title_text='Position');st.plotly_chart(fig,use_container_width=True)
+        st.dataframe(view_table(f),hide_index=True,use_container_width=True)
+        st.download_button('Download filtered player data',f.to_csv(index=False),'player_ranking.csv','text/csv')
+
+with tabs[1]:
+    st.header('Player profile & peer comparison')
+    eligible=p[(p.minutes>=45)&(~p.position.isin(['Goalkeeper','Unknown']))].copy()
+    if eligible.empty:st.info('Not enough player minutes.')
+    else:
+        eligible['label']=eligible.player+' — '+eligible.team
+        eligible=eligible.sort_values('label').reset_index(drop=True)
+        i=st.selectbox('Select a player',eligible.index,format_func=lambda x:eligible.loc[x,'label']);r=eligible.loc[i]
+        st.subheader(r.player);st.caption(f'{r.team}  •  {r.position}  •  {r.minutes:.0f} minutes  •  {r.matches} matches')
+        c1,c2,c3,c4=st.columns(4)
+        c1.metric('WPA / 90 (pp)',fmt(r.wpa_per90,100));c2.metric('WAA proxy',fmt(r.waa));c3.metric('xG assisted / 90',fmt(r.xg_assisted_per90));c4.metric('Teammate xG uplift',fmt(r.teammate_uplift))
+        peers=eligible[(eligible.position==r.position)&(eligible.player_id!=r.player_id)&(eligible.minutes>=90)]
+        if not peers.empty:
+            j=st.selectbox('Compare with a positional peer',peers.index,format_func=lambda x:eligible.loc[x,'label']);s=eligible.loc[j]
+            metrics={'WPA / 90 (pp)':('wpa_per90',100),'WAA proxy (total)':('waa',1),'xG assisted / 90':('xg_assisted_per90',1),
+                     'Progressions / 90':('progressions_per90',1),'Regains / 90':('regains_per90',1),'Losses / 90':('losses_per90',1)}
+            rows=[]
+            for k,(field,factor) in metrics.items():
+                rows.append({'Metric':k,r.player:fmt(r[field],factor),s.player:fmt(s[field],factor)})
+            st.table(pd.DataFrame(rows))
+            values=[]
+            for who in [r,s]:
+                for label,(field,_) in metrics.items():
+                    if field=='waa':continue
+                    ref=eligible[(eligible.position==who.position)&(eligible.minutes>=90)][field].dropna()
+                    if len(ref) and pd.notna(who[field]):
+                        percentile=100*((ref<who[field]).sum()+.5*(ref==who[field]).sum())/len(ref)
+                        if field=='losses_per90':percentile=100-percentile
+                        values.append({'Player':who.player,'Metric':label,'Percentile':percentile})
+            if values:
+                fig=px.bar(pd.DataFrame(values),x='Metric',y='Percentile',color='Player',barmode='group',range_y=[0,100]);fig.update_layout(height=360,margin=dict(t=10));st.plotly_chart(fig,use_container_width=True)
+                st.caption('Percentiles are based on Euro 2024 positional peers with at least 90 minutes. Higher is better; loss percentile is reversed.')
+        st.subheader('How does this player create chances for others?')
+        outgoing=links[(links.passer_id==r.player_id)&(links.team==r.team)]
+        if not outgoing.empty:
+            partners=outgoing.groupby('shooter',as_index=False).agg(xG=('xg','sum'),Shots=('xg','size')).sort_values('xG')
+            fig=px.bar(partners,x='xG',y='shooter',orientation='h',hover_data=['Shots'],labels={'shooter':'Teammate','xG':'Non-penalty xG from assisted shots'});fig.update_layout(height=max(280,55*len(partners)));st.plotly_chart(fig,use_container_width=True)
+        else:st.info('No recorded non-penalty shot assists for this player in the selected dataset.')
+        if pd.notna(r.teammate_uplift):
+            g=go.Figure(go.Bar(x=['Player on pitch','Player off pitch'],y=[r.teammate_xg_on_per90,r.teammate_xg_off_per90]));g.update_layout(yaxis_title='Other teammates’ xG per 90',height=280,margin=dict(t=10));st.plotly_chart(g,use_container_width=True)
+            st.caption(f'Eligible appearances: {r.on_minutes:.0f} on-pitch vs {r.off_minutes:.0f} off-pitch nominal minutes. This is an association, not a causal effect.')
+        else:st.info('Not enough comparable on/off minutes. At least 45 minutes in each condition are required.')
+        st.subheader('Match-by-match contribution')
+        z=pm[(pm.player_id==r.player_id)&(pm.team==r.team)].merge(m[['match_id','home','away','date']],on='match_id').sort_values('date')
+        z['Match']=z.home+' vs '+z.away;z['WPA (pp)']=z.wpa*100
+        st.plotly_chart(px.bar(z,x='Match',y='WPA (pp)',hover_data=['minutes','goals']),use_container_width=True)
+
+with tabs[2]:
+    st.header('Replay the turning points')
+    mm=m.sort_values(['date','match_id']).reset_index(drop=True)
+    midx=st.selectbox('Select a match',mm.index,format_func=lambda i:f"{mm.loc[i,'date']} · {mm.loc[i,'home']} vs {mm.loc[i,'away']}");mr=mm.loc[midx];mid=mr.match_id
+    st.subheader(f"{mr.home} {mr.home_goals} – {mr.away_goals} {mr.away}")
+    st.caption('Regulation-time score; extra time and penalty shoot-outs excluded.')
+    cc=curve[curve.match_id==mid].sort_values(['minute','index']);ee=events[events.match_id==mid]
+    fig=go.Figure()
+    for key,label,color in [('home_win',mr.home,'#20998f'),('draw','Draw','#939ca5'),('away_win',mr.away,'#d78044')]:
+        fig.add_trace(go.Scatter(x=cc.minute,y=cc[key]*100,name=label,line=dict(color=color,width=2),mode='lines'))
+    for t in ee.loc[ee.is_goal.astype(bool),'minute'].unique():fig.add_vline(x=float(t),line_width=1,line_dash='dot',line_color='gray')
+    fig.update_layout(xaxis_title='Nominal match minute',yaxis_title='Estimated probability (%)',yaxis_range=[0,100],height=430,hovermode='x unified',legend_orientation='h',margin=dict(t=15));st.plotly_chart(fig,use_container_width=True)
+    st.caption('Dotted lines mark goals. At minute 45/90, stoppage events share the same nominal time. Probability is an estimate, not the known final outcome.')
+    a,b=st.columns(2)
+    a.subheader('Biggest positive changes');b.subheader('Biggest negative changes')
+    for col,z in [(a,ee.nlargest(10,'wpa')),(b,ee.nsmallest(10,'wpa'))]:
+        zz=z[['minute','player','team','event','wpa']].copy();zz.wpa*=100
+        col.dataframe(zz.rename(columns={'wpa':'WPA (pp)'}).round(2),hide_index=True,use_container_width=True)
+
+with tabs[3]:
+    st.header('Is the model reliable?')
+    st.write('Training: World Cups 2018 and 2022 and Euro 2020. Test: Euro 2024 only. Each training/evaluation row is a five-minute snapshot before the final regulation-time result. No final-match statistics enter the features.')
+    comparison=pd.DataFrame([{'Model':'Score + time baseline',**evals['baseline']},{'Model':'Enhanced event-state model',**evals['enhanced']}])
+    st.dataframe(comparison.round(4),hide_index=True,use_container_width=True)
+    st.caption('Lower log loss and multiclass Brier score are better; higher accuracy is better. Snapshots within a match are correlated.')
+    if evals['enhanced']['log_loss']>=evals['baseline']['log_loss']:st.warning('The enhanced model did not beat the score/time baseline on held-out log loss. Treat action rankings as exploratory; do not claim improved prediction.')
+    c=d['calibration'];fig=go.Figure();fig.add_trace(go.Scatter(x=[0,1],y=[0,1],name='Perfect calibration',line=dict(dash='dot')));fig.add_trace(go.Scatter(x=c.predicted,y=c.observed,mode='lines+markers',name='Enhanced model',text=c.n,hovertemplate='Predicted %{x:.2f}<br>Observed %{y:.2f}<br>States %{text}<extra></extra>'));fig.update_layout(xaxis_title='Mean estimated home-side win probability',yaxis_title='Observed home-side win frequency',xaxis_range=[0,1],yaxis_range=[0,1],height=360,margin=dict(t=10));st.plotly_chart(fig,use_container_width=True)
+    st.subheader('Metric definitions')
+    st.markdown('''**WPA:** change in estimated team win probability after a selected event, holding time constant. Sum over a player's events; multiply by 100 for percentage points. Progressive completed passes/carries, regains, selected losses, shots and goals are modelled. This is a model attribution, not an isolated causal contribution.
+
+**WAA proxy:** total WPA minus the minutes-adjusted, leave-one-out mean WPA rate for positional peers (at least 90 minutes). It represents relative modelled win-probability units, not observed additional wins or a counterfactual replacement model.
+
+**Teammate impact:** non-penalty xG of shots directly assisted by a player, plus descriptive on/off difference in other teammates' non-penalty xG per 90 in appearances where the player had at least ten minutes on and off. At least 45 aggregate minutes in each condition required. These are associations, not causal effects.''')
+    st.subheader('Limitations and data checks')
+    st.markdown('''- The sample contains national-team tournament matches, not a full club season. Short samples create noisy rankings.
+- Score, time and cumulative events are contextual signals, not controlled interventions. Team strength, tactical role, opponents and substitution decisions confound estimates.
+- Off-ball actions, saves and most defensive actions are not modelled; goalkeepers are excluded from ranking. No tracking data or market values are used.
+- Minutes are nominal regulation minutes; extra time and shoot-outs are excluded. Stoppage-time events are included without adding minutes.
+- Position uses the starting/substitution role weighted by minutes. Tactical changes are not tracked.''')
+    st.write('Missing shot xG values (treated as zero; inspect before publication):',evals['missing_xg_events'])
+    st.write('Competition coverage:',evals['coverage'])
+    st.caption('Data source: StatsBomb Open Data. Prior action-valuation research: Decroos et al., VAEP (2019/2020). Models and rankings are independently developed educational analyses.')

@@ -1,0 +1,946 @@
+match_id,team,passer_id,passer,shooter_id,shooter,xg
+3930166,Czech Republic,7044,Patrik Schick,28227,Pavel Šulc,0.06054878
+3930166,Portugal,18360,Rafael Alexandre Conceição Leão,5207,Cristiano Ronaldo dos Santos Aveiro,0.054354656
+3930166,Portugal,5204,Bruno Miguel Borges Fernandes,41092,Nuno Mendes,0.007152914
+3930166,Portugal,34639,Vitor Machado Ferreira,5206,Rúben Santos Gato Alves Dias,0.03168744
+3930166,Portugal,20016,Kléper Laveran Lima Ferreira,7005,João Pedro Cavaco Cancelo,0.028342715
+3930166,Portugal,41092,Nuno Mendes,5204,Bruno Miguel Borges Fernandes,0.0055739963
+3930166,Portugal,5204,Bruno Miguel Borges Fernandes,5207,Cristiano Ronaldo dos Santos Aveiro,0.4916691
+3930166,Portugal,5207,Cristiano Ronaldo dos Santos Aveiro,34639,Vitor Machado Ferreira,0.15270437
+3930166,Portugal,7005,João Pedro Cavaco Cancelo,5207,Cristiano Ronaldo dos Santos Aveiro,0.07862081
+3930166,Portugal,3193,Bernardo Mota Veiga de Carvalho e Silva,16028,José Diogo Dalot Teixeira,0.02290134
+3930166,Portugal,34639,Vitor Machado Ferreira,3193,Bernardo Mota Veiga de Carvalho e Silva,0.032631624
+3930166,Portugal,5206,Rúben Santos Gato Alves Dias,5207,Cristiano Ronaldo dos Santos Aveiro,0.09138278
+3930166,Portugal,16028,José Diogo Dalot Teixeira,18360,Rafael Alexandre Conceição Leão,0.008591539
+3930166,Czech Republic,16570,Vladimír Coufal,32985,Mojmír Chytil,0.040316492
+3930166,Czech Republic,16570,Vladimír Coufal,28034,Lukáš Provod,0.035857204
+3930166,Portugal,34639,Vitor Machado Ferreira,41092,Nuno Mendes,0.045160558
+3930166,Portugal,5207,Cristiano Ronaldo dos Santos Aveiro,34639,Vitor Machado Ferreira,0.03203486
+3930166,Portugal,3193,Bernardo Mota Veiga de Carvalho e Silva,5204,Bruno Miguel Borges Fernandes,0.0076566194
+3930166,Czech Republic,32985,Mojmír Chytil,23454,Petr Ševčík,0.11256568
+3930159,Hungary,8509,Willi Orban,46376,Attila Szalai,0.09601528
+3930159,Hungary,11268,Attila Fiola,19316,Roland Sallai,0.044836354
+3930159,Switzerland,16016,Michel Aebischer,49007,Kwadwo Duah,0.38862705
+3930159,Switzerland,3500,Granit Xhaka,5537,Fabian Lukas Schär,0.017150318
+3930159,Hungary,21209,Dominik Szoboszlai,8509,Willi Orban,0.14360759
+3930159,Switzerland,6983,Remo Freuler,16016,Michel Aebischer,0.03557817
+3930159,Switzerland,45190,Dan Ndoye,49007,Kwadwo Duah,0.06089901
+3930159,Switzerland,3500,Granit Xhaka,49007,Kwadwo Duah,0.10888988
+3930159,Switzerland,3500,Granit Xhaka,30401,Ruben Vargas,0.12474265
+3930159,Hungary,19316,Roland Sallai,12921,Barnabás Varga,0.15456991
+3930159,Hungary,21209,Dominik Szoboszlai,12921,Barnabás Varga,0.57968694
+3930159,Hungary,8509,Willi Orban,19316,Roland Sallai,0.08412952
+3930159,Switzerland,3500,Granit Xhaka,45190,Dan Ndoye,0.052711353
+3930159,Switzerland,30401,Ruben Vargas,5537,Fabian Lukas Schär,0.11983715
+3930159,Switzerland,5544,Ricardo Iván Rodríguez Araya,45190,Dan Ndoye,0.14827995
+3930159,Switzerland,16016,Michel Aebischer,11457,Vincent Sierro,0.020479834
+3930159,Switzerland,50436,Fabian Rieder,3500,Granit Xhaka,0.044237033
+3930163,England,4354,Phil Foden,3664,Trent Alexander-Arnold,0.025817266
+3930163,Serbia,6318,Andrija Živković,4269,Aleksandar Mitrović,0.09554446
+3930163,Serbia,5589,Sergej Milinković-Savić,18015,Dušan Vlahović,0.037229445
+3930163,England,3943,Declan Rice,3664,Trent Alexander-Arnold,0.023010701
+3930163,England,9640,Jarrod Bowen,10955,Harry Kane,0.16733526
+3930163,Serbia,7993,Filip Mladenović,5589,Sergej Milinković-Savić,0.01536182
+3930163,Serbia,5603,Nikola Milenković,30179,Ivan Ilić,0.02291271
+3930181,Slovenia,16528,Petar Stojanović,38759,Benjamin Šeško,0.06892924
+3930181,Slovenia,31089,Jan Mlakar,31866,Andraž Šporar,0.04272891
+3930181,England,3943,Declan Rice,10955,Harry Kane,0.042826455
+3930181,England,3308,Kieran Trippier,10955,Harry Kane,0.027990201
+3930181,England,3943,Declan Rice,10955,Harry Kane,0.020003181
+3930181,England,3308,Kieran Trippier,10955,Harry Kane,0.39533535
+3930181,England,3244,John Stones,10955,Harry Kane,0.022610057
+3930181,England,4354,Phil Foden,3244,John Stones,0.07156796
+3930181,Slovenia,31866,Andraž Šporar,31968,Adam Gnezda Čerin,0.027896708
+3930181,England,4354,Phil Foden,3943,Declan Rice,0.035136804
+3930181,England,10955,Harry Kane,4354,Phil Foden,0.038287748
+3930181,England,10955,Harry Kane,39461,Cole Palmer,0.0473352
+3930181,England,28104,Anthony Gordon,3664,Trent Alexander-Arnold,0.02242279
+3930178,Croatia,5463,Luka Modrić,39490,Luka Sučić,0.021476122
+3930178,Italy,12255,Federico Dimarco,6963,Lorenzo Pellegrini,0.040648647
+3930178,Italy,41768,Riccardo Calafiori,31093,Mateo Retegui,0.11477187
+3930178,Italy,6963,Lorenzo Pellegrini,31093,Mateo Retegui,0.050440855
+3930178,Italy,8181,Nicolò Barella,31093,Mateo Retegui,0.02528777
+3930178,Italy,8181,Nicolò Barella,7480,Alessandro Bastoni,0.14318198
+3930178,Croatia,5460,Andrej Kramarić,5463,Luka Modrić,0.020104777
+3930178,Italy,41768,Riccardo Calafiori,6963,Lorenzo Pellegrini,0.027555797
+3930178,Croatia,5469,Marcelo Brozović,5460,Andrej Kramarić,0.024291756
+3930178,Croatia,39490,Luka Sučić,8654,Ante Budimir,0.14855804
+3930178,Italy,25048,Giacomo Raspadori,30926,Davide Frattesi,0.05347716
+3930178,Italy,25048,Giacomo Raspadori,7480,Alessandro Bastoni,0.16923
+3930178,Italy,7024,Jorge Luiz Frello Filho,4587,Matteo Darmian,0.055198677
+3930178,Italy,25048,Giacomo Raspadori,11514,Giovanni Di Lorenzo,0.11527714
+3930178,Italy,7480,Alessandro Bastoni,10992,Gianluca Scamacca,0.013674787
+3930160,Spain,316046,Lamine Yamal Nasraoui Ebana,3477,Álvaro Borja Morata Martín,0.05367552
+3930160,Spain,30486,Pedro González López,316046,Lamine Yamal Nasraoui Ebana,0.04807823
+3930160,Croatia,49337,Josip Stanišić,8654,Ante Budimir,0.048898492
+3930160,Spain,6655,Fabián Ruiz Peña,3477,Álvaro Borja Morata Martín,0.4253404
+3930160,Croatia,28914,Lovro Majer,5456,Mateo Kovačić,0.06378076
+3930160,Spain,30486,Pedro González López,6655,Fabián Ruiz Peña,0.056130085
+3930160,Spain,68574,Nicholas Williams Arthuer,22128,Robin Aime Robert Le Normand,0.108392105
+3930160,Croatia,28914,Lovro Majer,33018,Joško Gvardiol,0.05044837
+3930160,Croatia,5456,Mateo Kovačić,5460,Andrej Kramarić,0.013197766
+3930160,Croatia,5460,Andrej Kramarić,5456,Mateo Kovačić,0.019094488
+3930160,Spain,316046,Lamine Yamal Nasraoui Ebana,5721,Daniel Carvajal Ramos,0.30100337
+3930160,Croatia,5460,Andrej Kramarić,33018,Joško Gvardiol,0.018449154
+3930160,Spain,30486,Pedro González López,316046,Lamine Yamal Nasraoui Ebana,0.28168085
+3930160,Spain,316046,Lamine Yamal Nasraoui Ebana,3477,Álvaro Borja Morata Martín,0.2103611
+3930160,Spain,5202,José Ignacio Fernández Iglesias,16532,Daniel Olmo Carvajal,0.027441183
+3930160,Croatia,7693,Bruno Petković,5474,Ivan Perišić,0.035310246
+3930160,Croatia,39490,Luka Sučić,5474,Ivan Perišić,0.006942888
+3930160,Spain,6685,Mikel Oyarzabal Ugarte,6748,Ferrán Torres García,0.012741043
+3930160,Croatia,5469,Marcelo Brozović,5474,Ivan Perišić,0.019089911
+3930170,Slovenia,38759,Benjamin Šeško,31089,Jan Mlakar,0.14476232
+3930170,Slovenia,205932,Vanja Drkušić,31866,Andraž Šporar,0.07042414
+3930170,Slovenia,16528,Petar Stojanović,15896,Timi Elšnik,0.023047987
+3930170,Serbia,30179,Ivan Ilić,18015,Dušan Vlahović,0.0682874
+3930170,Slovenia,28211,Erik Janža,31089,Jan Mlakar,0.020043343
+3930170,Serbia,6318,Andrija Živković,4269,Aleksandar Mitrović,0.29717425
+3930170,Slovenia,31866,Andraž Šporar,16528,Petar Stojanović,0.023205703
+3930170,Serbia,6318,Andrija Živković,4269,Aleksandar Mitrović,0.051894434
+3930170,Serbia,3831,Dušan Tadić,4269,Aleksandar Mitrović,0.2402346
+3930170,Serbia,3831,Dušan Tadić,4269,Aleksandar Mitrović,0.068004765
+3930170,Slovenia,15896,Timi Elšnik,38759,Benjamin Šeško,0.021775488
+3930170,Serbia,6319,Luka Jović,4269,Aleksandar Mitrović,0.058491293
+3930170,Slovenia,15896,Timi Elšnik,137487,Žan Karničnik,0.3382771
+3930170,Serbia,6318,Andrija Živković,4269,Aleksandar Mitrović,0.18343204
+3930170,Serbia,3831,Dušan Tadić,5589,Sergej Milinković-Savić,0.09501195
+3930170,Slovenia,31866,Andraž Šporar,137487,Žan Karničnik,0.010003904
+3930170,Serbia,30179,Ivan Ilić,40735,Lazar Samardžić,0.049244836
+3930170,Serbia,27719,Strahinja Pavlović,8669,Mijat Gaćinović,0.032908905
+3930170,Serbia,30179,Ivan Ilić,6319,Luka Jović,0.14172395
+3938643,France,5477,Ousmane Dembélé,6704,Theo Bernard François Hernández,0.082832314
+3938643,Poland,33680,Kacper Urbanski,4664,Sebastian Szymański,0.054202277
+3938643,Poland,44166,Jakub Piotr Kiwior,29480,Jakub Moder,0.016467048
+3938643,France,3961,N'Golo Kanté,5477,Ousmane Dembélé,0.24532036
+3938643,Poland,5660,Piotr Zieliński,5668,Robert Lewandowski,0.08242022
+3938643,France,39420,Bradley Barcola,10481,Aurélien Djani Tchouaméni,0.013516772
+3938643,France,3961,N'Golo Kanté,10481,Aurélien Djani Tchouaméni,0.050685827
+3938643,France,8519,Dayotchanculle Upamecano,17592,William Saliba,0.046296313
+3938643,Poland,33680,Kacper Urbanski,5668,Robert Lewandowski,0.017444821
+3938643,France,5477,Ousmane Dembélé,8519,Dayotchanculle Upamecano,0.09202025
+3938643,France,39420,Bradley Barcola,3009,Kylian Mbappé Lottin,0.033283398
+3938643,France,5477,Ousmane Dembélé,3961,N'Golo Kanté,0.06638347
+3938643,France,6704,Theo Bernard François Hernández,3009,Kylian Mbappé Lottin,0.03001934
+3938643,France,4445,Jules Koundé,5477,Ousmane Dembélé,0.0069303666
+3938643,France,4445,Jules Koundé,5487,Antoine Griezmann,0.04413893
+3938643,Poland,5660,Piotr Zieliński,5668,Robert Lewandowski,0.08196821
+3938643,France,4445,Jules Koundé,3604,Olivier Giroud,0.102023974
+3938643,France,5487,Antoine Griezmann,3604,Olivier Giroud,0.054901406
+3938643,France,3604,Olivier Giroud,11990,Youssouf Fofana,0.023010036
+3938643,France,5487,Antoine Griezmann,3009,Kylian Mbappé Lottin,0.044415563
+3938641,Austria,39460,Nicolas Seiwald,11821,Stefan Posch,0.005845531
+3938641,Austria,13315,Philipp Mwene,8778,Gernot Trauner,0.12611173
+3938641,Austria,39460,Nicolas Seiwald,8518,Marcel Sabitzer,0.11302879
+3938641,Austria,24977,Christoph Baumgartner,8518,Marcel Sabitzer,0.066612996
+3938641,Poland,7663,Adam Buksa,5660,Piotr Zieliński,0.11300054
+3938641,Poland,7979,Przemysław Frankowski,50502,Nicola Zalewski,0.09912066
+3938641,Poland,15859,Bartosz Slisz,5660,Piotr Zieliński,0.07402389
+3938641,Poland,44166,Jakub Piotr Kiwior,4626,Jan Bednarek,0.20368662
+3938641,Austria,24977,Christoph Baumgartner,8518,Marcel Sabitzer,0.13583574
+3938641,Austria,39460,Nicolas Seiwald,8518,Marcel Sabitzer,0.020456407
+3938641,Poland,5660,Piotr Zieliński,20841,Jakub Piotrowski,0.04781311
+3938641,Austria,8506,Konrad Laimer,11821,Stefan Posch,0.027307073
+3938641,Austria,33297,Patrick Wimmer,11821,Stefan Posch,0.062189415
+3938641,Poland,7979,Przemysław Frankowski,12493,Krzysztof Piątek,0.04481905
+3938641,Austria,39460,Nicolas Seiwald,8518,Marcel Sabitzer,0.03803288
+3938641,Poland,5660,Piotr Zieliński,7663,Adam Buksa,0.01743585
+3938641,Poland,5660,Piotr Zieliński,30739,Paweł Dawidowicz,0.06839087
+3938641,Austria,3325,Marko Arnautović,24977,Christoph Baumgartner,0.14242558
+3938641,Poland,5668,Robert Lewandowski,8836,Karol Świderski,0.07291489
+3938641,Austria,24977,Christoph Baumgartner,33297,Patrick Wimmer,0.062519945
+3938641,Austria,8784,Romano Schmid,8506,Konrad Laimer,0.16341422
+3938641,Poland,7979,Przemysław Frankowski,5667,Kamil Grosicki,0.12030749
+3938642,Czech Republic,16570,Vladimír Coufal,28239,Adam Hložek,0.11786606
+3938642,Czech Republic,134272,David Jurásek,7044,Patrik Schick,0.025926754
+3938642,Czech Republic,7044,Patrik Schick,28034,Lukáš Provod,0.029279253
+3938642,Czech Republic,8116,Václav Černý,7044,Patrik Schick,0.085338846
+3938642,Czech Republic,16570,Vladimír Coufal,28272,Ladislav Krejčí,0.041940983
+3938642,Czech Republic,4870,Tomáš Souček,7044,Patrik Schick,0.11700317
+3938642,Czech Republic,16469,Tomáš Holeš,7044,Patrik Schick,0.047342736
+3938642,Czech Republic,39143,Matěj Jurásek,27826,Ondřej Lingr,0.02231607
+3938642,Georgia,38229,Khvicha Kvaratskhelia,264017,Anzor Mekvabishvili,0.05346131
+3938642,Czech Republic,16570,Vladimír Coufal,27826,Ondřej Lingr,0.16812286
+3938642,Czech Republic,16570,Vladimír Coufal,28272,Ladislav Krejčí,0.059734687
+3938642,Czech Republic,4870,Tomáš Souček,39143,Matěj Jurásek,0.03587616
+3938642,Georgia,23646,Giorgi Chakvetadze,38229,Khvicha Kvaratskhelia,0.023518495
+3938642,Czech Republic,4870,Tomáš Souček,28272,Ladislav Krejčí,0.005695847
+3938642,Czech Republic,134272,David Jurásek,32985,Mojmír Chytil,0.066270776
+3938642,Czech Republic,81330,Robin Hranáč,27826,Ondřej Lingr,0.06684302
+3938642,Czech Republic,16570,Vladimír Coufal,39143,Matěj Jurásek,0.0065820687
+3938642,Czech Republic,28272,Ladislav Krejčí,39143,Matěj Jurásek,0.029686315
+3938642,Czech Republic,28272,Ladislav Krejčí,16469,Tomáš Holeš,0.01932125
+3938642,Georgia,23646,Giorgi Chakvetadze,7087,Saba Lobzhanidze,0.30646315
+3938639,Turkey,7039,Hakan Çalhanoğlu,12293,Kaan Ayhan,0.109281614
+3938639,Turkey,10826,Mert Müldür,7039,Hakan Çalhanoğlu,0.0104925465
+3938639,Turkey,116587,Arda Güler,48383,Abdülkerim Bardakcı,0.11773408
+3938639,Turkey,151813,Kenan Yildiz,12293,Kaan Ayhan,0.047329877
+3938639,Georgia,38229,Khvicha Kvaratskhelia,264017,Anzor Mekvabishvili,0.027525524
+3938639,Turkey,12293,Kaan Ayhan,151813,Kenan Yildiz,0.010085153
+3938639,Turkey,30438,Ferdi Erenay Kadıoğlu,7039,Hakan Çalhanoğlu,0.04039659
+3938639,Turkey,30438,Ferdi Erenay Kadıoğlu,22212,Orkun Kökçü,0.021431247
+3938639,Turkey,116587,Arda Güler,22212,Orkun Kökçü,0.32288
+3938639,Georgia,33234,Georges Mikautadze,22242,Heorhii Tsitaishvili,0.008763675
+3938639,Georgia,41202,Giorgi Kochorashvili,33234,Georges Mikautadze,0.19899806
+3938639,Georgia,25036,Otar Kakabadze,33234,Georges Mikautadze,0.15692246
+3938639,Turkey,116587,Arda Güler,134209,Barış Alper Yılmaz,0.08905159
+3938639,Georgia,33234,Georges Mikautadze,22242,Heorhii Tsitaishvili,0.010639418
+3938639,Georgia,38229,Khvicha Kvaratskhelia,33234,Georges Mikautadze,0.071241885
+3938639,Turkey,30438,Ferdi Erenay Kadıoğlu,151813,Kenan Yildiz,0.012807231
+3938639,Turkey,116587,Arda Güler,10826,Mert Müldür,0.026884427
+3938639,Turkey,134209,Barış Alper Yılmaz,7039,Hakan Çalhanoğlu,0.02077125
+3938639,Georgia,22242,Heorhii Tsitaishvili,38229,Khvicha Kvaratskhelia,0.12805878
+3938639,Turkey,12293,Kaan Ayhan,116587,Arda Güler,0.018738218
+3938639,Turkey,30438,Ferdi Erenay Kadıoğlu,22212,Orkun Kökçü,0.35099584
+3938639,Georgia,33234,Georges Mikautadze,41202,Giorgi Kochorashvili,0.3773847
+3938639,Turkey,7039,Hakan Çalhanoğlu,22212,Orkun Kökçü,0.0030440427
+3938639,Georgia,38229,Khvicha Kvaratskhelia,48178,Luka Lochoshvili,0.050998244
+3938639,Turkey,10349,Mehmet Zeki Çelik,29989,Yusuf Yazıcı,0.15887032
+3938639,Georgia,38229,Khvicha Kvaratskhelia,102372,Budu Zivzivadze,0.057229597
+3938638,Ukraine,25079,Artem Dovbyk,16509,Viktor Tsygankov,0.046381094
+3938638,Romania,16344,Răzvan Gabriel Marin,34599,Florinel Teodor Coman,0.024980098
+3938638,Ukraine,39483,Mykhailo Mudryk,38975,Georgiy Sudakov,0.028104939
+3938638,Ukraine,18617,Mykola Matvienko,25079,Artem Dovbyk,0.041105933
+3938638,Romania,56905,Dennis Man,10916,Nicolae Claudiu Stanciu,0.046266142
+3938638,Ukraine,25079,Artem Dovbyk,16509,Viktor Tsygankov,0.06380467
+3938638,Romania,24861,Andrei Florin Ratiu,56905,Dennis Man,0.021797933
+3938638,Romania,31193,Denis Mihai Drăguş,34599,Florinel Teodor Coman,0.03314492
+3938638,Ukraine,39483,Mykhailo Mudryk,38975,Georgiy Sudakov,0.008008759
+3938638,Ukraine,3575,Oleksandr Zinchenko,39483,Mykhailo Mudryk,0.031143205
+3938638,Romania,56905,Dennis Man,24861,Andrei Florin Ratiu,0.013371198
+3938638,Romania,56905,Dennis Man,31193,Denis Mihai Drăguş,0.8830415
+3938638,Ukraine,144127,Volodymyr Brazhko,38975,Georgiy Sudakov,0.03194495
+3938638,Ukraine,38975,Georgiy Sudakov,23649,Roman Yaremchuk,0.05042256
+3938638,Ukraine,25079,Artem Dovbyk,39483,Mykhailo Mudryk,0.11517301
+3938638,Ukraine,39136,Illia Zabarnyi,23649,Roman Yaremchuk,0.027714925
+3938638,Ukraine,18617,Mykola Matvienko,39483,Mykhailo Mudryk,0.007901854
+3938640,Slovakia,6798,Stanislav Lobotka,7975,Lukáš Haraslín,0.054630604
+3938640,Slovakia,7975,Lukáš Haraslín,8967,Ondrej Duda,0.02533847
+3938640,Ukraine,38975,Georgiy Sudakov,144127,Volodymyr Brazhko,0.02577948
+3938640,Slovakia,7975,Lukáš Haraslín,28032,Ivan Schranz,0.14396761
+3938640,Ukraine,39136,Illia Zabarnyi,39483,Mykhailo Mudryk,0.03218591
+3938640,Ukraine,39483,Mykhailo Mudryk,25079,Artem Dovbyk,0.055954177
+3938640,Ukraine,25079,Artem Dovbyk,8830,Andriy Yarmolenko,0.1337551
+3938640,Slovakia,8967,Ondrej Duda,7975,Lukáš Haraslín,0.061842117
+3938640,Slovakia,6990,Milan Škriniar,10919,Juraj Kucka,0.032029018
+3938640,Ukraine,39483,Mykhailo Mudryk,25079,Artem Dovbyk,0.319456
+3938640,Ukraine,3575,Oleksandr Zinchenko,21294,Mykola Shaparenko,0.23976156
+3938640,Slovakia,10919,Juraj Kucka,28032,Ivan Schranz,0.008721116
+3938640,Ukraine,39483,Mykhailo Mudryk,23649,Roman Yaremchuk,0.06388939
+3938640,Slovakia,11383,László Bénes,9722,Peter Pekarík,0.024953041
+3938640,Ukraine,23649,Roman Yaremchuk,39483,Mykhailo Mudryk,0.082766004
+3938640,Ukraine,18617,Mykola Matvienko,38975,Georgiy Sudakov,0.03816442
+3938640,Ukraine,21294,Mykola Shaparenko,23649,Roman Yaremchuk,0.38643968
+3938640,Slovakia,10919,Juraj Kucka,11383,László Bénes,0.08046466
+3938640,Slovakia,35653,Tomáš Suslov,10919,Juraj Kucka,0.03774482
+3938640,Slovakia,11383,László Bénes,16298,Denis Vavro,0.041888792
+3938640,Slovakia,6798,Stanislav Lobotka,6990,Milan Škriniar,0.01799174
+3938637,Netherlands,8125,Denzel Dumfries,20750,Cody Mathès Gakpo,0.010196376
+3938637,Netherlands,8125,Denzel Dumfries,20750,Cody Mathès Gakpo,0.11391678
+3938637,Netherlands,15503,Jerdy Schouten,21582,Tijjani Reijnders,0.114312105
+3938637,Poland,7979,Przemysław Frankowski,7663,Adam Buksa,0.04367851
+3938637,Netherlands,21633,Joey Veerman,39167,Xavi Simons,0.015395193
+3938637,Poland,5660,Piotr Zieliński,7663,Adam Buksa,0.08721661
+3938637,Netherlands,21633,Joey Veerman,3669,Virgil van Dijk,0.033487294
+3938637,Netherlands,39167,Xavi Simons,2988,Memphis Depay,0.11201969
+3938637,Netherlands,39167,Xavi Simons,2988,Memphis Depay,0.08160148
+3938637,Netherlands,20750,Cody Mathès Gakpo,8125,Denzel Dumfries,0.110036224
+3938637,Netherlands,39167,Xavi Simons,20750,Cody Mathès Gakpo,0.010005396
+3938637,Netherlands,3306,Nathan Aké,20750,Cody Mathès Gakpo,0.048307355
+3938637,Netherlands,3306,Nathan Aké,20750,Cody Mathès Gakpo,0.107844956
+3938637,Netherlands,3306,Nathan Aké,21582,Tijjani Reijnders,0.01554486
+3938637,Netherlands,3306,Nathan Aké,2988,Memphis Depay,0.15418267
+3938637,Netherlands,20750,Cody Mathès Gakpo,21582,Tijjani Reijnders,0.031454585
+3938637,Netherlands,21633,Joey Veerman,2988,Memphis Depay,0.01068202
+3938637,Netherlands,20750,Cody Mathès Gakpo,39167,Xavi Simons,0.04667762
+3938637,Poland,50502,Nicola Zalewski,44166,Jakub Piotr Kiwior,0.060536034
+3938637,Poland,44166,Jakub Piotr Kiwior,5660,Piotr Zieliński,0.036215097
+3938637,Poland,8836,Karol Świderski,29480,Jakub Moder,0.17306519
+3938637,Netherlands,15582,Donyell Malen,8125,Denzel Dumfries,0.03682928
+3938637,Netherlands,2988,Memphis Depay,7787,Stefan de Vrij,0.06877075
+3938637,Poland,8836,Karol Świderski,29480,Jakub Moder,0.2948724
+3938637,Poland,20841,Jakub Piotrowski,8836,Karol Świderski,0.13144952
+3938637,Poland,7663,Adam Buksa,50502,Nicola Zalewski,0.018691555
+3938644,Georgia,33234,Georges Mikautadze,38229,Khvicha Kvaratskhelia,0.13665316
+3938644,Georgia,41202,Giorgi Kochorashvili,23646,Giorgi Chakvetadze,0.008420149
+3938644,Portugal,143854,António João Pereira Albuquerque Tavares Silva,42106,Gonçalo Bernardo Inácio,0.049144432
+3938644,Portugal,23256,Pedro Lomba Neto,16028,José Diogo Dalot Teixeira,0.026044907
+3938644,Portugal,12041,João Félix Sequeira,143854,António João Pereira Albuquerque Tavares Silva,0.18730545
+3938644,Portugal,12041,João Félix Sequeira,12169,João Maria Lobo Alves Palhinha Gonçalves,0.019303527
+3938644,Portugal,16028,José Diogo Dalot Teixeira,12041,João Félix Sequeira,0.03601527
+3938644,Portugal,12169,João Maria Lobo Alves Palhinha Gonçalves,5207,Cristiano Ronaldo dos Santos Aveiro,0.058714412
+3938644,Portugal,12041,João Félix Sequeira,12169,João Maria Lobo Alves Palhinha Gonçalves,0.035719465
+3938644,Portugal,39624,Francisco Fernandes Conceição,12041,João Félix Sequeira,0.04260302
+3938644,Portugal,5207,Cristiano Ronaldo dos Santos Aveiro,39624,Francisco Fernandes Conceição,0.04607975
+3938644,Georgia,25036,Otar Kakabadze,38229,Khvicha Kvaratskhelia,0.24445653
+3938644,Georgia,11335,Otar Kiteishvili,23646,Giorgi Chakvetadze,0.06953994
+3938644,Portugal,39624,Francisco Fernandes Conceição,40874,Matheus Luiz Nunes,0.19409223
+3938644,Georgia,33234,Georges Mikautadze,44183,Zuriko Davitashvili,0.08911559
+3938644,Portugal,12041,João Félix Sequeira,6374,Nélson Cabral Semedo,0.21424782
+3938644,Portugal,9929,Diogo José Teixeira da Silva,12041,João Félix Sequeira,0.01927459
+3938644,Portugal,39624,Francisco Fernandes Conceição,9929,Diogo José Teixeira da Silva,0.70389277
+3938644,Portugal,40874,Matheus Luiz Nunes,16028,José Diogo Dalot Teixeira,0.023084719
+3938644,Portugal,9927,Rúben Diogo Da Silva Neves,38803,Gonçalo Matias Ramos,0.102168575
+3941019,France,10481,Aurélien Djani Tchouaméni,3026,Adrien Rabiot,0.049315576
+3941019,France,3026,Adrien Rabiot,5487,Antoine Griezmann,0.026957866
+3941019,France,6704,Theo Bernard François Hernández,3009,Kylian Mbappé Lottin,0.06710457
+3941019,France,5487,Antoine Griezmann,2972,Marcus Thuram,0.02893819
+3941019,France,10481,Aurélien Djani Tchouaméni,3026,Adrien Rabiot,0.021996574
+3941019,France,4445,Jules Koundé,2972,Marcus Thuram,0.094443604
+3941019,France,5487,Antoine Griezmann,10481,Aurélien Djani Tchouaméni,0.022445312
+3941019,France,3026,Adrien Rabiot,2972,Marcus Thuram,0.16247946
+3941019,France,3961,N'Golo Kanté,10481,Aurélien Djani Tchouaméni,0.027458923
+3941019,France,4445,Jules Koundé,2972,Marcus Thuram,0.14512838
+3941019,France,3026,Adrien Rabiot,3009,Kylian Mbappé Lottin,0.037212588
+3941019,France,4445,Jules Koundé,3009,Kylian Mbappé Lottin,0.18814844
+3941019,Belgium,3089,Kevin De Bruyne,5633,Yannick Ferreira Carrasco,0.13074823
+3941019,France,3026,Adrien Rabiot,5487,Antoine Griezmann,0.05479053
+3941019,France,5487,Antoine Griezmann,10481,Aurélien Djani Tchouaméni,0.030925188
+3941019,Belgium,8950,Orel Mangala,3289,Romelu Lukaku Menama,0.0381186
+3941019,France,4445,Jules Koundé,17592,William Saliba,0.06782964
+3941019,France,4445,Jules Koundé,3009,Kylian Mbappé Lottin,0.09472088
+3941019,Belgium,23650,Jeremy Doku,3089,Kevin De Bruyne,0.082713604
+3941019,France,3961,N'Golo Kanté,22097,Randal Kolo Muani,0.06305356
+3942227,England,3308,Kieran Trippier,3943,Declan Rice,0.03981024
+3942227,England,10955,Harry Kane,99174,Kobbie Mainoo,0.041179437
+3942227,England,3308,Kieran Trippier,10955,Harry Kane,0.024830516
+3942227,Switzerland,50436,Fabian Rieder,5545,Breel-Donald Embolo,0.050617944
+3942227,England,99174,Kobbie Mainoo,22084,Bukayo Saka,0.022693586
+3942227,England,22084,Bukayo Saka,99174,Kobbie Mainoo,0.105490096
+3942227,Switzerland,6983,Remo Freuler,5545,Breel-Donald Embolo,0.052396607
+3942227,Switzerland,5544,Ricardo Iván Rodríguez Araya,5545,Breel-Donald Embolo,0.113653235
+3942227,England,3943,Declan Rice,22084,Bukayo Saka,0.027096223
+3942227,England,22084,Bukayo Saka,10955,Harry Kane,0.043730237
+3942227,England,4354,Phil Foden,9000,Eberechi Eze,0.012332749
+3942227,Switzerland,5548,Steven Zuber,45190,Dan Ndoye,0.02836855
+3930174,Portugal,3193,Bernardo Mota Veiga de Carvalho e Silva,5207,Cristiano Ronaldo dos Santos Aveiro,0.030822832
+3930174,Portugal,34639,Vitor Machado Ferreira,5204,Bruno Miguel Borges Fernandes,0.041098516
+3930174,Turkey,18723,Yunus Akgün,49689,Muhammed Kerem Aktürkoğlu,0.048342027
+3930174,Turkey,10349,Mehmet Zeki Çelik,49689,Muhammed Kerem Aktürkoğlu,0.45019928
+3930174,Portugal,7005,João Pedro Cavaco Cancelo,5207,Cristiano Ronaldo dos Santos Aveiro,0.06344055
+3930174,Portugal,5207,Cristiano Ronaldo dos Santos Aveiro,18360,Rafael Alexandre Conceição Leão,0.04168335
+3930174,Turkey,48383,Abdülkerim Bardakcı,49689,Muhammed Kerem Aktürkoğlu,0.09970065
+3930174,Turkey,12293,Kaan Ayhan,22212,Orkun Kökçü,0.06214549
+3930174,Portugal,7005,João Pedro Cavaco Cancelo,5204,Bruno Miguel Borges Fernandes,0.07170779
+3930174,Portugal,3193,Bernardo Mota Veiga de Carvalho e Silva,5207,Cristiano Ronaldo dos Santos Aveiro,0.056781985
+3930174,Turkey,49689,Muhammed Kerem Aktürkoğlu,22212,Orkun Kökçü,0.039146766
+3930174,Turkey,18723,Yunus Akgün,29989,Yusuf Yazıcı,0.006459761
+3930174,Portugal,5207,Cristiano Ronaldo dos Santos Aveiro,5204,Bruno Miguel Borges Fernandes,0.85188305
+3930174,Turkey,30438,Ferdi Erenay Kadıoğlu,29989,Yusuf Yazıcı,0.019997858
+3930174,Turkey,78241,İsmail Yüksek,151813,Kenan Yildiz,0.025981167
+3930174,Portugal,3193,Bernardo Mota Veiga de Carvalho e Silva,5207,Cristiano Ronaldo dos Santos Aveiro,0.19733512
+3930174,Portugal,5207,Cristiano Ronaldo dos Santos Aveiro,3193,Bernardo Mota Veiga de Carvalho e Silva,0.16763084
+3930174,Turkey,7039,Hakan Çalhanoğlu,116587,Arda Güler,0.004203976
+3930174,Portugal,3193,Bernardo Mota Veiga de Carvalho e Silva,9927,Rúben Diogo Da Silva Neves,0.024696983
+3930162,Denmark,3043,Christian Dannemann Eriksen,3959,Andreas Christensen,0.023670547
+3930162,Slovenia,15896,Timi Elšnik,38759,Benjamin Šeško,0.022961853
+3930162,Denmark,21261,Jonas Older Wind,3043,Christian Dannemann Eriksen,0.2766666
+3930162,Slovenia,16047,Jaka Bijol,28211,Erik Janža,0.02282429
+3930162,Slovenia,31968,Adam Gnezda Čerin,28211,Erik Janža,0.02002185
+3930162,Denmark,3043,Christian Dannemann Eriksen,8815,Jannik Vestergaard,0.10208895
+3930162,Denmark,3043,Christian Dannemann Eriksen,8247,Joachim Andersen,0.07210865
+3930162,Denmark,24547,Alexander Hartmann Bah,3043,Christian Dannemann Eriksen,0.033157267
+3930162,Denmark,8621,Morten Hjulmand,3043,Christian Dannemann Eriksen,0.03012717
+3930162,Denmark,21261,Jonas Older Wind,3043,Christian Dannemann Eriksen,0.10017875
+3930162,Denmark,3043,Christian Dannemann Eriksen,3959,Andreas Christensen,0.028868087
+3930162,Denmark,3043,Christian Dannemann Eriksen,3570,Pierre-Emile Højbjerg,0.06811079
+3930162,Denmark,60343,Victor Bernth Kristansen,51672,Rasmus Winther Højlund,0.44749036
+3930162,Denmark,3570,Pierre-Emile Højbjerg,24547,Alexander Hartmann Bah,0.05694469
+3930162,Slovenia,31866,Andraž Šporar,31968,Adam Gnezda Čerin,0.19572966
+3930162,Denmark,21261,Jonas Older Wind,3043,Christian Dannemann Eriksen,0.030444594
+3930162,Denmark,3043,Christian Dannemann Eriksen,21261,Jonas Older Wind,0.13023244
+3930162,Slovenia,28211,Erik Janža,31866,Andraž Šporar,0.33457097
+3930162,Slovenia,28211,Erik Janža,31866,Andraž Šporar,0.18183897
+3930162,Denmark,3043,Christian Dannemann Eriksen,8815,Jannik Vestergaard,0.01490126
+3930162,Slovenia,16510,Benjamin Verbič,31866,Andraž Šporar,0.026201004
+3930162,Denmark,5536,Yussuf Yurary Poulsen,8621,Morten Hjulmand,0.046085708
+3930162,Slovenia,38759,Benjamin Šeško,137487,Žan Karničnik,0.0077642933
+3930176,Germany,5574,Toni Kroos,8966,Kai Havertz,0.08929836
+3930176,Germany,39565,Jamal Musiala,10287,İlkay Gündoğan,0.037393745
+3930176,Germany,12407,Maximilian Mittelstädt,8966,Kai Havertz,0.087086074
+3930176,Switzerland,6983,Remo Freuler,45190,Dan Ndoye,0.18121041
+3930176,Switzerland,16016,Michel Aebischer,45190,Dan Ndoye,0.046368696
+3930176,Germany,39565,Jamal Musiala,9195,Robert Andrich,0.021470767
+3930176,Germany,5574,Toni Kroos,3167,Antonio Rüdiger,0.07583652
+3930176,Germany,39565,Jamal Musiala,8966,Kai Havertz,0.074331574
+3930176,Germany,40724,Florian Wirtz,39565,Jamal Musiala,0.10492643
+3930176,Germany,9195,Robert Andrich,5574,Toni Kroos,0.04210514
+3930176,Germany,24118,Nico Schlotterbeck,12034,David Raum,0.024444293
+3930176,Germany,5579,Joshua Kimmich,10287,İlkay Gündoğan,0.06176375
+3930176,Germany,5574,Toni Kroos,8966,Kai Havertz,0.06201411
+3930176,Germany,12034,David Raum,8966,Kai Havertz,0.22987874
+3930176,Germany,40724,Florian Wirtz,5579,Joshua Kimmich,0.09524317
+3930176,Switzerland,3500,Granit Xhaka,49007,Kwadwo Duah,0.024068562
+3930176,Germany,5574,Toni Kroos,8966,Kai Havertz,0.18030311
+3930176,Switzerland,30401,Ruben Vargas,3500,Granit Xhaka,0.028437931
+3930176,Germany,12034,David Raum,8546,Niclas Füllkrug,0.16287667
+3930169,Scotland,10534,Callum McGregor,3620,Scott McTominay,0.06252074
+3930169,Switzerland,30401,Ruben Vargas,45190,Dan Ndoye,0.05182667
+3930169,Switzerland,30401,Ruben Vargas,45190,Dan Ndoye,0.22225732
+3930169,Scotland,3620,Scott McTominay,11116,Jack Hendry,0.066154584
+3930169,Scotland,3620,Scott McTominay,9466,Che Adams,0.10378359
+3930169,Switzerland,45190,Dan Ndoye,3500,Granit Xhaka,0.039015256
+3930169,Switzerland,5537,Fabian Lukas Schär,30401,Ruben Vargas,0.026921839
+3930169,Switzerland,30401,Ruben Vargas,45190,Dan Ndoye,0.293888
+3930169,Switzerland,5537,Fabian Lukas Schär,30401,Ruben Vargas,0.04814583
+3930169,Scotland,10534,Callum McGregor,31067,Billy Gilmour,0.025520865
+3930169,Scotland,3655,Andrew Robertson,9481,Grant Campbell Hanley,0.19868778
+3930169,Scotland,3655,Andrew Robertson,10002,Scott McKenna,0.025902173
+3930169,Scotland,9466,Che Adams,31067,Billy Gilmour,0.062246423
+3930169,Switzerland,16016,Michel Aebischer,45190,Dan Ndoye,0.034561172
+3930169,Scotland,3655,Andrew Robertson,3620,Scott McTominay,0.049823087
+3930169,Scotland,22308,Anthony Ralston,3620,Scott McTominay,0.06748764
+3930169,Scotland,22308,Anthony Ralston,9478,Kenneth McLean,0.011382165
+3930169,Switzerland,50436,Fabian Rieder,48335,Mohamed Zeki Amdouni,0.10971865
+3942819,England,30714,Jude Bellingham,10955,Harry Kane,0.028932061
+3942819,England,10955,Harry Kane,22084,Bukayo Saka,0.07174964
+3942819,Netherlands,2988,Memphis Depay,15582,Donyell Malen,0.039829366
+3942819,Netherlands,39167,Xavi Simons,8125,Denzel Dumfries,0.0631593
+3942819,England,22084,Bukayo Saka,4354,Phil Foden,0.028710563
+3942819,England,99174,Kobbie Mainoo,4354,Phil Foden,0.03463848
+3942819,Netherlands,21633,Joey Veerman,3669,Virgil van Dijk,0.08157874
+3942819,Netherlands,21633,Joey Veerman,8125,Denzel Dumfries,0.058512155
+3942819,Netherlands,20750,Cody Mathès Gakpo,7829,Wout Weghorst,0.057835978
+3942819,England,3382,Luke Shaw,39461,Cole Palmer,0.051446717
+3942819,England,39461,Cole Palmer,4760,Ollie Watkins,0.035494413
+3943043,Spain,6655,Fabián Ruiz Peña,68574,Nicholas Williams Arthuer,0.06802966
+3943043,Spain,6765,Rodrigo Hernández Cascante,22128,Robin Aime Robert Le Normand,0.11746518
+3943043,England,22084,Bukayo Saka,3943,Declan Rice,0.0489952
+3943043,Spain,5721,Daniel Carvajal Ramos,6655,Fabián Ruiz Peña,0.048117142
+3943043,Spain,316046,Lamine Yamal Nasraoui Ebana,16532,Daniel Olmo Carvajal,0.02654902
+3943043,England,30714,Jude Bellingham,10955,Harry Kane,0.048372418
+3943043,Spain,316046,Lamine Yamal Nasraoui Ebana,68574,Nicholas Williams Arthuer,0.1124816
+3943043,Spain,68574,Nicholas Williams Arthuer,16532,Daniel Olmo Carvajal,0.2455793
+3943043,Spain,5721,Daniel Carvajal Ramos,3477,Álvaro Borja Morata Martín,0.02528921
+3943043,Spain,316046,Lamine Yamal Nasraoui Ebana,3477,Álvaro Borja Morata Martín,0.24310583
+3943043,Spain,6655,Fabián Ruiz Peña,68574,Nicholas Williams Arthuer,0.04913289
+3943043,England,22084,Bukayo Saka,30714,Jude Bellingham,0.05628593
+3943043,Spain,16532,Daniel Olmo Carvajal,316046,Lamine Yamal Nasraoui Ebana,0.16213313
+3943043,Spain,68574,Nicholas Williams Arthuer,4353,Aymeric Laporte,0.097933225
+3943043,Spain,16532,Daniel Olmo Carvajal,6655,Fabián Ruiz Peña,0.03257165
+3943043,Spain,24921,Martín Zubimendi Ibáñez,6685,Mikel Oyarzabal Ugarte,0.037707567
+3943043,England,30714,Jude Bellingham,39461,Cole Palmer,0.03794335
+3943043,Spain,16532,Daniel Olmo Carvajal,316046,Lamine Yamal Nasraoui Ebana,0.16392969
+3943043,Spain,17620,Marc Cucurella Saseta,6685,Mikel Oyarzabal Ugarte,0.2833282
+3943043,England,39461,Cole Palmer,3943,Declan Rice,0.057442125
+3942752,Spain,316046,Lamine Yamal Nasraoui Ebana,6655,Fabián Ruiz Peña,0.19328672
+3942752,France,3009,Kylian Mbappé Lottin,22097,Randal Kolo Muani,0.27131972
+3942752,France,6704,Theo Bernard François Hernández,3009,Kylian Mbappé Lottin,0.08122322
+3942752,Spain,316046,Lamine Yamal Nasraoui Ebana,6655,Fabián Ruiz Peña,0.04887295
+3942752,Spain,68574,Nicholas Williams Arthuer,316046,Lamine Yamal Nasraoui Ebana,0.024287114
+3942752,France,5477,Ousmane Dembélé,10481,Aurélien Djani Tchouaméni,0.08108944
+3942752,France,3026,Adrien Rabiot,3009,Kylian Mbappé Lottin,0.037130367
+3942752,France,5477,Ousmane Dembélé,8519,Dayotchanculle Upamecano,0.09654521
+3942752,France,24778,Eduardo Camavinga,6704,Theo Bernard François Hernández,0.12171783
+3942752,Spain,3042,Mikel Merino Zazón,316046,Lamine Yamal Nasraoui Ebana,0.05438437
+3942752,France,39420,Bradley Barcola,3009,Kylian Mbappé Lottin,0.09963949
+3942752,France,39420,Bradley Barcola,5487,Antoine Griezmann,0.03180728
+3942382,Netherlands,8125,Denzel Dumfries,2988,Memphis Depay,0.064000264
+3942382,Turkey,30438,Ferdi Erenay Kadıoğlu,9085,Salih Özcan,0.025876114
+3942382,Netherlands,2988,Memphis Depay,39167,Xavi Simons,0.03922345
+3942382,Turkey,7039,Hakan Çalhanoğlu,48383,Abdülkerim Bardakcı,0.103276074
+3942382,Turkey,116587,Arda Güler,133305,Samet Akaydin,0.24565445
+3942382,Netherlands,39167,Xavi Simons,8259,Steven Bergwijn,0.025480429
+3942382,Netherlands,39167,Xavi Simons,2988,Memphis Depay,0.03874837
+3942382,Netherlands,7829,Wout Weghorst,20750,Cody Mathès Gakpo,0.07885103
+3942382,Netherlands,2988,Memphis Depay,7829,Wout Weghorst,0.15561853
+3942382,Netherlands,2988,Memphis Depay,7787,Stefan de Vrij,0.061265625
+3942382,Netherlands,39167,Xavi Simons,21633,Joey Veerman,0.024245147
+3942382,Turkey,10349,Mehmet Zeki Çelik,3648,Cenk Tosun,0.041926187
+3942382,Turkey,116587,Arda Güler,3648,Cenk Tosun,0.07797563
+3942382,Netherlands,32712,Jeremie Frimpong,20750,Cody Mathès Gakpo,0.07189418
+3942382,Turkey,48383,Abdülkerim Bardakcı,149576,Semih Kılıçsoy,0.113987
+3942382,Turkey,49689,Muhammed Kerem Aktürkoğlu,7039,Hakan Çalhanoğlu,0.030088589
+3942349,Portugal,18360,Rafael Alexandre Conceição Leão,5204,Bruno Miguel Borges Fernandes,0.02740746
+3942349,France,24778,Eduardo Camavinga,6704,Theo Bernard François Hernández,0.017666074
+3942349,France,3009,Kylian Mbappé Lottin,5487,Antoine Griezmann,0.009978434
+3942349,France,3961,N'Golo Kanté,3009,Kylian Mbappé Lottin,0.033553086
+3942349,France,5487,Antoine Griezmann,10481,Aurélien Djani Tchouaméni,0.019283272
+3942349,Portugal,5204,Bruno Miguel Borges Fernandes,3193,Bernardo Mota Veiga de Carvalho e Silva,0.04770692
+3942349,Portugal,7005,João Pedro Cavaco Cancelo,5204,Bruno Miguel Borges Fernandes,0.13447225
+3942349,Portugal,5204,Bruno Miguel Borges Fernandes,7005,João Pedro Cavaco Cancelo,0.052601743
+3942349,France,17592,William Saliba,10481,Aurélien Djani Tchouaméni,0.006239464
+3942349,Portugal,18360,Rafael Alexandre Conceição Leão,34639,Vitor Machado Ferreira,0.264942
+3942349,France,4445,Jules Koundé,22097,Randal Kolo Muani,0.116558924
+3942349,France,5477,Ousmane Dembélé,3009,Kylian Mbappé Lottin,0.022234876
+3942349,France,22097,Randal Kolo Muani,5477,Ousmane Dembélé,0.010713111
+3942349,France,10481,Aurélien Djani Tchouaméni,5477,Ousmane Dembélé,0.02501046
+3942349,Portugal,3193,Bernardo Mota Veiga de Carvalho e Silva,34639,Vitor Machado Ferreira,0.00655848
+3942349,France,5477,Ousmane Dembélé,3961,N'Golo Kanté,0.02393025
+3942349,France,10481,Aurélien Djani Tchouaméni,3961,N'Golo Kanté,0.052443802
+3942349,France,5477,Ousmane Dembélé,3009,Kylian Mbappé Lottin,0.019525701
+3942349,France,5477,Ousmane Dembélé,3009,Kylian Mbappé Lottin,0.04812045
+3930180,Netherlands,20750,Cody Mathès Gakpo,21582,Tijjani Reijnders,0.14255726
+3930180,Netherlands,21582,Tijjani Reijnders,15582,Donyell Malen,0.35075784
+3930180,Austria,8784,Romano Schmid,8518,Marcel Sabitzer,0.055332307
+3930180,Netherlands,15503,Jerdy Schouten,21582,Tijjani Reijnders,0.044637516
+3930180,Austria,8784,Romano Schmid,8518,Marcel Sabitzer,0.02351871
+3930180,Austria,8518,Marcel Sabitzer,11396,Florian Grillitsch,0.035556145
+3930180,Austria,11396,Florian Grillitsch,33297,Patrick Wimmer,0.057999488
+3930180,Netherlands,15582,Donyell Malen,15503,Jerdy Schouten,0.07204104
+3930180,Netherlands,20750,Cody Mathès Gakpo,2988,Memphis Depay,0.37566358
+3930180,Austria,8518,Marcel Sabitzer,11396,Florian Grillitsch,0.09956471
+3930180,Netherlands,39167,Xavi Simons,20750,Cody Mathès Gakpo,0.12614554
+3930180,Netherlands,2988,Memphis Depay,3669,Virgil van Dijk,0.14079262
+3930180,Austria,11396,Florian Grillitsch,8784,Romano Schmid,0.17982809
+3930180,Netherlands,7829,Wout Weghorst,2988,Memphis Depay,0.121777005
+3930180,Austria,24977,Christoph Baumgartner,8518,Marcel Sabitzer,0.1324231
+3930180,Netherlands,22352,Lutsharel Geertruida,7829,Wout Weghorst,0.080460265
+3930180,Netherlands,20750,Cody Mathès Gakpo,2988,Memphis Depay,0.03492738
+3930171,Denmark,3043,Christian Dannemann Eriksen,3570,Pierre-Emile Højbjerg,0.025765574
+3930171,England,3205,Kyle Walker,4354,Phil Foden,0.10147241
+3930171,Denmark,21261,Jonas Older Wind,3043,Christian Dannemann Eriksen,0.01892699
+3930171,Denmark,8247,Joachim Andersen,21261,Jonas Older Wind,0.06100823
+3930171,Denmark,21261,Jonas Older Wind,3043,Christian Dannemann Eriksen,0.039681155
+3930171,England,3664,Trent Alexander-Arnold,34526,Marc Guehi,0.021727161
+3930171,Denmark,60343,Victor Bernth Kristansen,8621,Morten Hjulmand,0.019366447
+3930171,Denmark,16554,Joakim Mæhle,8621,Morten Hjulmand,0.037683774
+3930171,Denmark,3043,Christian Dannemann Eriksen,8247,Joachim Andersen,0.011467024
+3930171,England,3664,Trent Alexander-Arnold,4354,Phil Foden,0.025206389
+3930171,Denmark,51672,Rasmus Winther Højlund,3570,Pierre-Emile Højbjerg,0.021093283
+3930171,England,22084,Bukayo Saka,4354,Phil Foden,0.01993659
+3930171,Denmark,51672,Rasmus Winther Højlund,21261,Jonas Older Wind,0.0451295
+3930171,England,3308,Kieran Trippier,3943,Declan Rice,0.021318365
+3930171,England,3664,Trent Alexander-Arnold,22084,Bukayo Saka,0.06160539
+3930171,England,22084,Bukayo Saka,4354,Phil Foden,0.035421107
+3930171,England,10955,Harry Kane,22084,Bukayo Saka,0.04036888
+3930171,Denmark,8621,Morten Hjulmand,24443,Mikkel Damsgaard,0.017544413
+3930171,England,30714,Jude Bellingham,4760,Ollie Watkins,0.114346
+3930171,Denmark,3043,Christian Dannemann Eriksen,3570,Pierre-Emile Højbjerg,0.022561343
+3930171,Denmark,3043,Christian Dannemann Eriksen,3570,Pierre-Emile Højbjerg,0.01088163
+3930171,Denmark,17042,Andreas Skov Olsen,3959,Andreas Christensen,0.2926257
+3942226,Spain,3477,Álvaro Borja Morata Martín,30486,Pedro González López,0.11743693
+3942226,Spain,6655,Fabián Ruiz Peña,68574,Nicholas Williams Arthuer,0.021921165
+3942226,Spain,16532,Daniel Olmo Carvajal,3477,Álvaro Borja Morata Martín,0.013587153
+3942226,Spain,316046,Lamine Yamal Nasraoui Ebana,6655,Fabián Ruiz Peña,0.06860946
+3942226,Germany,5579,Joshua Kimmich,8966,Kai Havertz,0.07551446
+3942226,Spain,6655,Fabián Ruiz Peña,4353,Aymeric Laporte,0.020855846
+3942226,Germany,5574,Toni Kroos,8221,Jonathan Tah,0.021546038
+3942226,Germany,3167,Antonio Rüdiger,8966,Kai Havertz,0.154297
+3942226,Spain,6655,Fabián Ruiz Peña,316046,Lamine Yamal Nasraoui Ebana,0.027097616
+3942226,Spain,316046,Lamine Yamal Nasraoui Ebana,3477,Álvaro Borja Morata Martín,0.15766257
+3942226,Germany,5579,Joshua Kimmich,9195,Robert Andrich,0.020109814
+3942226,Spain,316046,Lamine Yamal Nasraoui Ebana,16532,Daniel Olmo Carvajal,0.16316466
+3942226,Germany,9195,Robert Andrich,39565,Jamal Musiala,0.040737197
+3942226,Germany,9195,Robert Andrich,40724,Florian Wirtz,0.028129423
+3942226,Germany,5574,Toni Kroos,8546,Niclas Füllkrug,0.046607595
+3942226,Germany,8546,Niclas Füllkrug,9195,Robert Andrich,0.06904092
+3942226,Germany,8546,Niclas Füllkrug,8966,Kai Havertz,0.08557191
+3942226,Germany,3167,Antonio Rüdiger,8546,Niclas Füllkrug,0.078394026
+3942226,Germany,40724,Florian Wirtz,8546,Niclas Füllkrug,0.10089645
+3942226,Germany,8546,Niclas Füllkrug,39565,Jamal Musiala,0.06056656
+3942226,Spain,3042,Mikel Merino Zazón,6655,Fabián Ruiz Peña,0.04979181
+3942226,Germany,39565,Jamal Musiala,12407,Maximilian Mittelstädt,0.040309463
+3942226,Germany,5579,Joshua Kimmich,40724,Florian Wirtz,0.119556814
+3942226,Germany,5579,Joshua Kimmich,5562,Thomas Müller,0.23735376
+3938645,Belgium,3089,Kevin De Bruyne,3289,Romelu Lukaku Menama,0.27452216
+3938645,Ukraine,21294,Mykola Shaparenko,23649,Roman Yaremchuk,0.030924592
+3938645,Ukraine,23649,Roman Yaremchuk,25079,Artem Dovbyk,0.040268533
+3938645,Belgium,48347,Amadou Onana,43913,Arthur Theate,0.008175447
+3938645,Ukraine,45863,Oleksandr Tymchyk,144127,Volodymyr Brazhko,0.018024947
+3938645,Ukraine,25079,Artem Dovbyk,38975,Georgiy Sudakov,0.046265554
+3938645,Ukraine,20827,Vitalii Mykolenko,23649,Roman Yaremchuk,0.10216147
+3938645,Ukraine,20827,Vitalii Mykolenko,38975,Georgiy Sudakov,0.04998817
+3938645,Belgium,16559,Leandro Trossard,3089,Kevin De Bruyne,0.027014952
+3938645,Belgium,23650,Jeremy Doku,2954,Youri Tielemans,0.02085355
+3938645,Belgium,3089,Kevin De Bruyne,2954,Youri Tielemans,0.03379251
+3938645,Belgium,16559,Leandro Trossard,23650,Jeremy Doku,0.04610922
+3938645,Belgium,3089,Kevin De Bruyne,3289,Romelu Lukaku Menama,0.032758437
+3938645,Belgium,3289,Romelu Lukaku Menama,5633,Yannick Ferreira Carrasco,0.06505812
+3938645,Ukraine,18617,Mykola Matvienko,25079,Artem Dovbyk,0.054199155
+3938645,Ukraine,38975,Georgiy Sudakov,25079,Artem Dovbyk,0.0340628
+3938645,Ukraine,16557,Ruslan Malinovskiy,11000,Taras Stepanenko,0.06703938
+3938645,Ukraine,38975,Georgiy Sudakov,8830,Andriy Yarmolenko,0.015305686
+3938645,Ukraine,25079,Artem Dovbyk,16557,Ruslan Malinovskiy,0.06252074
+3938645,Ukraine,16557,Ruslan Malinovskiy,38975,Georgiy Sudakov,0.18075049
+3938645,Belgium,43913,Arthur Theate,5633,Yannick Ferreira Carrasco,0.007042983
+3930184,Czech Republic,7801,Antonín Barák,28034,Lukáš Provod,0.031836256
+3930184,Turkey,30438,Ferdi Erenay Kadıoğlu,151813,Kenan Yildiz,0.008673587
+3930184,Turkey,78241,İsmail Yüksek,116587,Arda Güler,0.026633171
+3930184,Czech Republic,4870,Tomáš Souček,81330,Robin Hranáč,0.2578839
+3930184,Czech Republic,4870,Tomáš Souček,81330,Robin Hranáč,0.07917333
+3930184,Turkey,30438,Ferdi Erenay Kadıoğlu,151813,Kenan Yildiz,0.033986952
+3930184,Turkey,30438,Ferdi Erenay Kadıoğlu,116587,Arda Güler,0.17483498
+3930184,Turkey,116587,Arda Güler,133305,Samet Akaydin,0.07527008
+3930184,Turkey,30438,Ferdi Erenay Kadıoğlu,7039,Hakan Çalhanoğlu,0.0105593875
+3930184,Czech Republic,28034,Lukáš Provod,134272,David Jurásek,0.07308208
+3930184,Turkey,30438,Ferdi Erenay Kadıoğlu,116587,Arda Güler,0.03921402
+3930184,Turkey,23558,Merih Demiral,134209,Barış Alper Yılmaz,0.048628997
+3930184,Turkey,134209,Barış Alper Yılmaz,151813,Kenan Yildiz,0.103175014
+3930184,Turkey,78241,İsmail Yüksek,7039,Hakan Çalhanoğlu,0.07116598
+3930184,Czech Republic,28034,Lukáš Provod,28272,Ladislav Krejčí,0.050790045
+3930184,Turkey,134209,Barış Alper Yılmaz,151813,Kenan Yildiz,0.1691182
+3930184,Czech Republic,134272,David Jurásek,27826,Ondřej Lingr,0.10603972
+3930184,Czech Republic,16570,Vladimír Coufal,27826,Ondřej Lingr,0.07450897
+3930184,Turkey,49689,Muhammed Kerem Aktürkoğlu,12555,Okay Yokuşlu,0.040461615
+3930184,Turkey,12293,Kaan Ayhan,134209,Barış Alper Yılmaz,0.103810854
+3930184,Turkey,22212,Orkun Kökçü,3648,Cenk Tosun,0.08598739
+3941022,Austria,8518,Marcel Sabitzer,24977,Christoph Baumgartner,0.043312646
+3941022,Austria,8784,Romano Schmid,8931,Philipp Lienhart,0.12085788
+3941022,Austria,24977,Christoph Baumgartner,8931,Philipp Lienhart,0.060313236
+3941022,Turkey,134209,Barış Alper Yılmaz,116587,Arda Güler,0.0070581385
+3941022,Turkey,116587,Arda Güler,23558,Merih Demiral,0.10399367
+3941022,Austria,13315,Philipp Mwene,8518,Marcel Sabitzer,0.00823542
+3941022,Austria,11821,Stefan Posch,24977,Christoph Baumgartner,0.16866307
+3941022,Austria,11821,Stefan Posch,8309,Michael Gregoritsch,0.0427339
+3941022,Austria,11821,Stefan Posch,3325,Marko Arnautović,0.29855767
+3941022,Austria,11821,Stefan Posch,8506,Konrad Laimer,0.10591905
+3941022,Turkey,22212,Orkun Kökçü,30438,Ferdi Erenay Kadıoğlu,0.050657645
+3941022,Turkey,116587,Arda Güler,23558,Merih Demiral,0.1547648
+3941022,Austria,8518,Marcel Sabitzer,11821,Stefan Posch,0.11622289
+3941022,Austria,39460,Nicolas Seiwald,8309,Michael Gregoritsch,0.098569036
+3941022,Austria,8068,Maximilian Wöber,3325,Marko Arnautović,0.030356593
+3941022,Austria,11821,Stefan Posch,24977,Christoph Baumgartner,0.24289556
+3941022,Austria,8518,Marcel Sabitzer,24977,Christoph Baumgartner,0.0522076
+3941022,Austria,8068,Maximilian Wöber,8309,Michael Gregoritsch,0.101370536
+3941022,Turkey,30438,Ferdi Erenay Kadıoğlu,134209,Barış Alper Yılmaz,0.10791902
+3941022,Austria,39545,Alexander Prass,24977,Christoph Baumgartner,0.23239474
+3941021,Netherlands,3669,Virgil van Dijk,39167,Xavi Simons,0.008267852
+3941021,Romania,10916,Nicolae Claudiu Stanciu,56905,Dennis Man,0.03920482
+3941021,Netherlands,2988,Memphis Depay,7787,Stefan de Vrij,0.07967252
+3941021,Netherlands,2988,Memphis Depay,3306,Nathan Aké,0.033201255
+3941021,Netherlands,39167,Xavi Simons,20750,Cody Mathès Gakpo,0.046985872
+3941021,Romania,31193,Denis Mihai Drăguş,28565,Ianis Hagi,0.007178938
+3941021,Romania,10916,Nicolae Claudiu Stanciu,56905,Dennis Man,0.10886951
+3941021,Netherlands,2988,Memphis Depay,7787,Stefan de Vrij,0.0656883
+3941021,Netherlands,8125,Denzel Dumfries,39167,Xavi Simons,0.14239058
+3941021,Romania,28565,Ianis Hagi,31193,Denis Mihai Drăguş,0.056796633
+3941021,Netherlands,3669,Virgil van Dijk,21582,Tijjani Reijnders,0.09582185
+3941021,Netherlands,20750,Cody Mathès Gakpo,15582,Donyell Malen,0.14581987
+3941021,Netherlands,8125,Denzel Dumfries,15582,Donyell Malen,0.22304013
+3941021,Netherlands,3669,Virgil van Dijk,21582,Tijjani Reijnders,0.03629456
+3941021,Netherlands,2988,Memphis Depay,3669,Virgil van Dijk,0.06589584
+3941021,Netherlands,2988,Memphis Depay,20750,Cody Mathès Gakpo,0.11165685
+3941021,Netherlands,15503,Jerdy Schouten,3306,Nathan Aké,0.07373578
+3941021,Netherlands,20750,Cody Mathès Gakpo,21633,Joey Veerman,0.11710371
+3941021,Netherlands,39167,Xavi Simons,2988,Memphis Depay,0.028539894
+3941021,Netherlands,15582,Donyell Malen,20750,Cody Mathès Gakpo,0.062258154
+3941021,Netherlands,20750,Cody Mathès Gakpo,15582,Donyell Malen,0.39829126
+3941021,Netherlands,15582,Donyell Malen,2988,Memphis Depay,0.070296794
+3941021,Netherlands,39167,Xavi Simons,15582,Donyell Malen,0.35144565
+3941020,Portugal,7005,João Pedro Cavaco Cancelo,5207,Cristiano Ronaldo dos Santos Aveiro,0.07103491
+3941020,Slovenia,31866,Andraž Šporar,38759,Benjamin Šeško,0.03214056
+3941020,Slovenia,31968,Adam Gnezda Čerin,16047,Jaka Bijol,0.036003575
+3941020,Portugal,18360,Rafael Alexandre Conceição Leão,12169,João Maria Lobo Alves Palhinha Gonçalves,0.06763536
+3941020,Slovenia,16528,Petar Stojanović,15896,Timi Elšnik,0.030757122
+3941020,Portugal,41092,Nuno Mendes,34639,Vitor Machado Ferreira,0.00635036
+3941020,Portugal,5204,Bruno Miguel Borges Fernandes,34639,Vitor Machado Ferreira,0.0891514
+3941020,Portugal,18360,Rafael Alexandre Conceição Leão,12169,João Maria Lobo Alves Palhinha Gonçalves,0.037417345
+3941020,Portugal,9929,Diogo José Teixeira da Silva,5207,Cristiano Ronaldo dos Santos Aveiro,0.093401864
+3941018,Spain,5721,Daniel Carvajal Ramos,30486,Pedro González López,0.2088165
+3941018,Spain,68574,Nicholas Williams Arthuer,6655,Fabián Ruiz Peña,0.0355224
+3941018,Spain,68574,Nicholas Williams Arthuer,5721,Daniel Carvajal Ramos,0.047663942
+3941018,Spain,316046,Lamine Yamal Nasraoui Ebana,68574,Nicholas Williams Arthuer,0.04628006
+3941018,Spain,30486,Pedro González López,6655,Fabián Ruiz Peña,0.068191275
+3941018,Spain,17620,Marc Cucurella Saseta,68574,Nicholas Williams Arthuer,0.02863869
+3941018,Spain,316046,Lamine Yamal Nasraoui Ebana,4353,Aymeric Laporte,0.05098217
+3941018,Spain,6765,Rodrigo Hernández Cascante,6655,Fabián Ruiz Peña,0.030612372
+3941018,Spain,4353,Aymeric Laporte,6765,Rodrigo Hernández Cascante,0.016834991
+3941018,Spain,22128,Robin Aime Robert Le Normand,4353,Aymeric Laporte,0.006787614
+3941018,Georgia,38229,Khvicha Kvaratskhelia,41202,Giorgi Kochorashvili,0.050696027
+3941018,Spain,6765,Rodrigo Hernández Cascante,316046,Lamine Yamal Nasraoui Ebana,0.031005034
+3941018,Spain,30486,Pedro González López,17620,Marc Cucurella Saseta,0.015615603
+3941018,Spain,30486,Pedro González López,68574,Nicholas Williams Arthuer,0.042119805
+3941018,Spain,68574,Nicholas Williams Arthuer,6765,Rodrigo Hernández Cascante,0.06652527
+3941018,Georgia,38229,Khvicha Kvaratskhelia,41202,Giorgi Kochorashvili,0.0040819473
+3941018,Spain,30486,Pedro González López,316046,Lamine Yamal Nasraoui Ebana,0.015696
+3941018,Spain,3477,Álvaro Borja Morata Martín,6655,Fabián Ruiz Peña,0.059734892
+3941018,Georgia,23646,Giorgi Chakvetadze,38229,Khvicha Kvaratskhelia,0.0055915527
+3941018,Spain,316046,Lamine Yamal Nasraoui Ebana,6655,Fabián Ruiz Peña,0.29910773
+3941018,Spain,16532,Daniel Olmo Carvajal,316046,Lamine Yamal Nasraoui Ebana,0.07618404
+3941018,Spain,17620,Marc Cucurella Saseta,3477,Álvaro Borja Morata Martín,0.046154205
+3941018,Spain,316046,Lamine Yamal Nasraoui Ebana,16532,Daniel Olmo Carvajal,0.030945767
+3941018,Spain,6655,Fabián Ruiz Peña,16532,Daniel Olmo Carvajal,0.071499854
+3941018,Georgia,38229,Khvicha Kvaratskhelia,22242,Heorhii Tsitaishvili,0.052708115
+3941018,Spain,10336,Alejandro Grimaldo García,6655,Fabián Ruiz Peña,0.024543561
+3941018,Spain,6655,Fabián Ruiz Peña,68574,Nicholas Williams Arthuer,0.21495746
+3941018,Spain,68574,Nicholas Williams Arthuer,16532,Daniel Olmo Carvajal,0.26680577
+3941018,Spain,16532,Daniel Olmo Carvajal,316046,Lamine Yamal Nasraoui Ebana,0.2859731
+3941018,Spain,16532,Daniel Olmo Carvajal,316046,Lamine Yamal Nasraoui Ebana,0.08169625
+3941018,Spain,6685,Mikel Oyarzabal Ugarte,16532,Daniel Olmo Carvajal,0.1281342
+3941018,Spain,16532,Daniel Olmo Carvajal,68574,Nicholas Williams Arthuer,0.06438794
+3941018,Spain,316046,Lamine Yamal Nasraoui Ebana,16532,Daniel Olmo Carvajal,0.053031437
+3941018,Spain,316046,Lamine Yamal Nasraoui Ebana,16532,Daniel Olmo Carvajal,0.061232504
+3941018,Spain,10336,Alejandro Grimaldo García,6765,Rodrigo Hernández Cascante,0.033381354
+3941017,Slovakia,8967,Ondrej Duda,43976,David Strelec,0.092393875
+3941017,Slovakia,43976,David Strelec,7975,Lukáš Haraslín,0.053368397
+3941017,England,30714,Jude Bellingham,3308,Kieran Trippier,0.08902558
+3941017,Slovakia,43976,David Strelec,7975,Lukáš Haraslín,0.079396516
+3941017,England,3308,Kieran Trippier,10955,Harry Kane,0.051736627
+3941017,Slovakia,43976,David Strelec,28032,Ivan Schranz,0.52801526
+3941017,England,3308,Kieran Trippier,3943,Declan Rice,0.04069054
+3941017,England,3308,Kieran Trippier,99174,Kobbie Mainoo,0.043453604
+3941017,England,99174,Kobbie Mainoo,22084,Bukayo Saka,0.026043994
+3941017,England,4354,Phil Foden,10955,Harry Kane,0.10859543
+3941017,England,3308,Kieran Trippier,30714,Jude Bellingham,0.08132238
+3941017,England,4354,Phil Foden,10955,Harry Kane,0.16138653
+3941017,England,22084,Bukayo Saka,3943,Declan Rice,0.026050739
+3941017,England,34526,Marc Guehi,30714,Jude Bellingham,0.103242844
+3930182,Denmark,16554,Joakim Mæhle,24547,Alexander Hartmann Bah,0.18430655
+3930182,Denmark,8621,Morten Hjulmand,3043,Christian Dannemann Eriksen,0.012576064
+3930182,Serbia,6318,Andrija Živković,4269,Aleksandar Mitrović,0.061910562
+3930182,Denmark,3570,Pierre-Emile Højbjerg,51672,Rasmus Winther Højlund,0.04584343
+3930182,Denmark,51672,Rasmus Winther Højlund,17042,Andreas Skov Olsen,0.03971446
+3930182,Denmark,8621,Morten Hjulmand,3959,Andreas Christensen,0.020697463
+3930182,Denmark,24547,Alexander Hartmann Bah,8621,Morten Hjulmand,0.021786047
+3930182,Denmark,3043,Christian Dannemann Eriksen,8815,Jannik Vestergaard,0.045023
+3930182,Denmark,3043,Christian Dannemann Eriksen,8621,Morten Hjulmand,0.01887132
+3930182,Serbia,3831,Dušan Tadić,4269,Aleksandar Mitrović,0.06519839
+3930182,Serbia,5589,Sergej Milinković-Savić,18015,Dušan Vlahović,0.060776833
+3930182,Serbia,3831,Dušan Tadić,5589,Sergej Milinković-Savić,0.10460368
+3930179,Spain,6821,Jesús Navas González,3042,Mikel Merino Zazón,0.025040166
+3930179,Spain,4353,Aymeric Laporte,3265,José Luis Sanmartín Mato,0.060585164
+3930179,Spain,16532,Daniel Olmo Carvajal,6748,Ferrán Torres García,0.10358183
+3930179,Spain,6685,Mikel Oyarzabal Ugarte,16532,Daniel Olmo Carvajal,0.0103651
+3930179,Spain,10336,Alejandro Grimaldo García,41542,Daniel Vivian Moreno,0.046571102
+3930179,Spain,6821,Jesús Navas González,16532,Daniel Olmo Carvajal,0.10403911
+3930179,Spain,10336,Alejandro Grimaldo García,6748,Ferrán Torres García,0.030360926
+3930179,Spain,10336,Alejandro Grimaldo García,3042,Mikel Merino Zazón,0.100341134
+3930179,Spain,24921,Martín Zubimendi Ibáñez,3265,José Luis Sanmartín Mato,0.014968767
+3930179,Spain,10336,Alejandro Grimaldo García,3265,José Luis Sanmartín Mato,0.06717369
+3930179,Spain,3042,Mikel Merino Zazón,6685,Mikel Oyarzabal Ugarte,0.18723619
+3930179,Albania,41186,Jasir Asani,57303,Kristjan Asllani,0.044980317
+3930179,Albania,57303,Kristjan Asllani,36885,Armando Broja,0.117052965
+3930179,Albania,24438,Ylber Ramadani,57303,Kristjan Asllani,0.030892402
+3930179,Albania,57303,Kristjan Asllani,41186,Jasir Asani,0.008626999
+3930179,Spain,316046,Lamine Yamal Nasraoui Ebana,143864,Fermin Lopez Marin,0.02939205
+3930179,Albania,36885,Armando Broja,57303,Kristjan Asllani,0.025797911
+3930179,Albania,57303,Kristjan Asllani,142800,Medon Berisha,0.03180046
+3930179,Spain,10336,Alejandro Grimaldo García,16532,Daniel Olmo Carvajal,0.06142092
+3930179,Spain,10336,Alejandro Grimaldo García,3477,Álvaro Borja Morata Martín,0.09585059
+3930179,Albania,57303,Kristjan Asllani,133698,Arbër Hoxha,0.05797654
+3930179,Albania,57303,Kristjan Asllani,7108,Berat Djimsiti,0.04627785
+3940983,Germany,5574,Toni Kroos,5579,Joshua Kimmich,0.024539126
+3940983,Germany,5574,Toni Kroos,24118,Nico Schlotterbeck,0.029666193
+3940983,Germany,3167,Antonio Rüdiger,8966,Kai Havertz,0.07374886
+3940983,Germany,5574,Toni Kroos,9195,Robert Andrich,0.054684527
+3940983,Germany,5574,Toni Kroos,39565,Jamal Musiala,0.024523731
+3940983,Denmark,8247,Joachim Andersen,3043,Christian Dannemann Eriksen,0.12234442
+3940983,Denmark,3043,Christian Dannemann Eriksen,16554,Joakim Mæhle,0.092478566
+3940983,Denmark,3043,Christian Dannemann Eriksen,51672,Rasmus Winther Højlund,0.008721689
+3940983,Germany,12034,David Raum,8966,Kai Havertz,0.13610949
+3940983,Germany,5579,Joshua Kimmich,24118,Nico Schlotterbeck,0.039883997
+3940983,Denmark,5527,Thomas Delaney,51672,Rasmus Winther Højlund,0.48120555
+3940983,Germany,12034,David Raum,8966,Kai Havertz,0.42521873
+3940983,Denmark,3570,Pierre-Emile Højbjerg,51672,Rasmus Winther Højlund,0.059370115
+3940983,Germany,24118,Nico Schlotterbeck,39565,Jamal Musiala,0.25639373
+3940983,Denmark,3043,Christian Dannemann Eriksen,8247,Joachim Andersen,0.0607214
+3940983,Germany,8546,Niclas Füllkrug,5579,Joshua Kimmich,0.0027235784
+3940983,Denmark,7097,Christian Nørgaard,3570,Pierre-Emile Højbjerg,0.03581329
+3940983,Germany,40724,Florian Wirtz,8211,Benjamin Henrichs,0.018572439
+3940983,Germany,8966,Kai Havertz,40724,Florian Wirtz,0.11136572
+3940983,Denmark,3043,Christian Dannemann Eriksen,8815,Jannik Vestergaard,0.061550424
+3940983,Germany,40724,Florian Wirtz,8966,Kai Havertz,0.18960205
+3940878,Switzerland,3500,Granit Xhaka,45190,Dan Ndoye,0.04959083
+3940878,Switzerland,16016,Michel Aebischer,5545,Breel-Donald Embolo,0.19980636
+3940878,Switzerland,5545,Breel-Donald Embolo,45190,Dan Ndoye,0.03514188
+3940878,Switzerland,45190,Dan Ndoye,5537,Fabian Lukas Schär,0.017792227
+3940878,Switzerland,5549,Manuel Obafemi Akanji,5544,Ricardo Iván Rodríguez Araya,0.014435371
+3940878,Switzerland,30401,Ruben Vargas,6983,Remo Freuler,0.14406602
+3940878,Switzerland,16016,Michel Aebischer,30401,Ruben Vargas,0.044832002
+3940878,Switzerland,3500,Granit Xhaka,5544,Ricardo Iván Rodríguez Araya,0.023338681
+3940878,Italy,38909,Nicolò Fagioli,6993,Bryan Cristante,0.021880716
+3940878,Switzerland,5537,Fabian Lukas Schär,45190,Dan Ndoye,0.026606286
+3940878,Switzerland,30401,Ruben Vargas,3500,Granit Xhaka,0.0407081
+3940878,Italy,6993,Bryan Cristante,31093,Mateo Retegui,0.0671122
+3940878,Italy,6993,Bryan Cristante,8792,Mattia Zaccagni,0.11148876
+3940878,Italy,10992,Gianluca Scamacca,38909,Nicolò Fagioli,0.018499942
+3940878,Switzerland,3500,Granit Xhaka,5548,Steven Zuber,0.044701636
+3940878,Italy,8792,Mattia Zaccagni,6963,Lorenzo Pellegrini,0.021618782
+3940878,Italy,6963,Lorenzo Pellegrini,7156,Federico Chiesa,0.008696314
+3930177,Hungary,4286,Callum Styles,46789,Bendegúz Bolla,0.015725836
+3930177,Hungary,21209,Dominik Szoboszlai,8509,Willi Orban,0.14024208
+3930177,Hungary,4286,Callum Styles,21209,Dominik Szoboszlai,0.043323457
+3930177,Hungary,12921,Barnabás Varga,19316,Roland Sallai,0.05792367
+3930177,Scotland,3655,Andrew Robertson,9466,Che Adams,0.020522645
+3930177,Hungary,21209,Dominik Szoboszlai,19316,Roland Sallai,0.038458098
+3930177,Hungary,46789,Bendegúz Bolla,40920,Márton Dárdai,0.05713405
+3930177,Hungary,21209,Dominik Szoboszlai,42822,András Schäfer,0.0365714
+3930177,Hungary,264277,Martin Ádám,21209,Dominik Szoboszlai,0.06067144
+3930177,Hungary,19316,Roland Sallai,389882,Kevin Csoboth,0.18480031
+3930177,Hungary,21209,Dominik Szoboszlai,7162,Ádám Nagy,0.028947517
+3930177,Scotland,38169,Lawrence Shankland,16931,Lewis Morgan,0.05578008
+3930177,Scotland,9481,Grant Campbell Hanley,10534,Callum McGregor,0.0810196
+3930177,Hungary,19316,Roland Sallai,389882,Kevin Csoboth,0.26290518
+3930173,Netherlands,39167,Xavi Simons,32712,Jeremie Frimpong,0.09676152
+3930173,France,3026,Adrien Rabiot,5487,Antoine Griezmann,0.0084621785
+3930173,France,3961,N'Golo Kanté,5487,Antoine Griezmann,0.09589434
+3930173,Netherlands,21582,Tijjani Reijnders,20750,Cody Mathès Gakpo,0.049663115
+3930173,Netherlands,20750,Cody Mathès Gakpo,21582,Tijjani Reijnders,0.024566133
+3930173,France,4445,Jules Koundé,2972,Marcus Thuram,0.057095893
+3930173,France,3026,Adrien Rabiot,5487,Antoine Griezmann,0.067954645
+3930173,France,8519,Dayotchanculle Upamecano,3961,N'Golo Kanté,0.020307582
+3930173,France,5477,Ousmane Dembélé,3026,Adrien Rabiot,0.19072829
+3930173,France,3961,N'Golo Kanté,10481,Aurélien Djani Tchouaméni,0.020245472
+3930173,France,3026,Adrien Rabiot,2972,Marcus Thuram,0.07412944
+3930173,France,5477,Ousmane Dembélé,10481,Aurélien Djani Tchouaméni,0.06818111
+3930173,France,3961,N'Golo Kanté,5487,Antoine Griezmann,0.38357785
+3930173,France,8519,Dayotchanculle Upamecano,10481,Aurélien Djani Tchouaméni,0.009652127
+3930173,France,5487,Antoine Griezmann,5477,Ousmane Dembélé,0.05260031
+3930173,Netherlands,20750,Cody Mathès Gakpo,2988,Memphis Depay,0.27552643
+3930173,Netherlands,21633,Joey Veerman,3669,Virgil van Dijk,0.024942296
+3930173,France,4445,Jules Koundé,3961,N'Golo Kanté,0.07711755
+3930172,Spain,68574,Nicholas Williams Arthuer,30486,Pedro González López,0.20873496
+3930172,Spain,3477,Álvaro Borja Morata Martín,68574,Nicholas Williams Arthuer,0.16577838
+3930172,Spain,30486,Pedro González López,3477,Álvaro Borja Morata Martín,0.045866285
+3930172,Spain,6765,Rodrigo Hernández Cascante,6655,Fabián Ruiz Peña,0.020980582
+3930172,Spain,30486,Pedro González López,6765,Rodrigo Hernández Cascante,0.0063212407
+3930172,Spain,5721,Daniel Carvajal Ramos,6765,Rodrigo Hernández Cascante,0.06796482
+3930172,Spain,68574,Nicholas Williams Arthuer,6655,Fabián Ruiz Peña,0.018837484
+3930172,Italy,8181,Nicolò Barella,7156,Federico Chiesa,0.028738793
+3930172,Spain,17620,Marc Cucurella Saseta,30486,Pedro González López,0.22276898
+3930172,Spain,6655,Fabián Ruiz Peña,30486,Pedro González López,0.031200469
+3930172,Spain,68574,Nicholas Williams Arthuer,3477,Álvaro Borja Morata Martín,0.043265585
+3930172,Spain,30486,Pedro González López,3477,Álvaro Borja Morata Martín,0.039537966
+3930172,Spain,68574,Nicholas Williams Arthuer,22128,Robin Aime Robert Le Normand,0.07005949
+3930172,Spain,6655,Fabián Ruiz Peña,316046,Lamine Yamal Nasraoui Ebana,0.022184672
+3930172,Spain,17620,Marc Cucurella Saseta,68574,Nicholas Williams Arthuer,0.0101199495
+3930172,Spain,41115,Alejandro Baena Rodríguez,3076,Ayoze Pérez Gutiérrez,0.081019565
+3930172,Spain,6748,Ferrán Torres García,4353,Aymeric Laporte,0.09134299
+3930172,Italy,25048,Giacomo Raspadori,6993,Bryan Cristante,0.04522397
+3930172,Spain,17620,Marc Cucurella Saseta,3076,Ayoze Pérez Gutiérrez,0.030097554
+3930172,Spain,6655,Fabián Ruiz Peña,3076,Ayoze Pérez Gutiérrez,0.21283588
+3930167,Albania,41186,Jasir Asani,7531,Qazim Laçi,0.15271324
+3930167,Albania,7031,Elseid Hysaj,32030,Nedim Bajrami,0.042951755
+3930167,Croatia,5460,Andrej Kramarić,5456,Mateo Kovačić,0.02367818
+3930167,Croatia,5456,Mateo Kovačić,5469,Marcelo Brozović,0.037039116
+3930167,Croatia,28914,Lovro Majer,7693,Bruno Petković,0.15187249
+3930167,Croatia,5463,Luka Modrić,5469,Marcelo Brozović,0.012439796
+3930167,Croatia,5460,Andrej Kramarić,28914,Lovro Majer,0.053446807
+3930167,Albania,7531,Qazim Laçi,41186,Jasir Asani,0.013309195
+3930167,Albania,7531,Qazim Laçi,23987,Rey Manaj,0.11167682
+3930167,Croatia,29163,Josip Juranović,7693,Bruno Petković,0.053682253
+3930167,Croatia,7693,Bruno Petković,39490,Luka Sučić,0.05831094
+3930167,Croatia,5474,Ivan Perišić,11603,Mario Pašalić,0.09518195
+3930167,Croatia,5460,Andrej Kramarić,5456,Mateo Kovačić,0.034642614
+3930167,Croatia,5474,Ivan Perišić,11603,Mario Pašalić,0.08055008
+3930167,Croatia,29163,Josip Juranović,7693,Bruno Petković,0.14854461
+3930167,Croatia,5463,Luka Modrić,37148,Josip Šutalo,0.27776286
+3930167,Croatia,5456,Mateo Kovačić,5474,Ivan Perišić,0.019084653
+3930167,Albania,7531,Qazim Laçi,57303,Kristjan Asllani,0.047146343
+3930167,Albania,57303,Kristjan Asllani,32030,Nedim Bajrami,0.067161754
+3930167,Croatia,5474,Ivan Perišić,11603,Mario Pašalić,0.103066094
+3930167,Croatia,8654,Ante Budimir,5460,Andrej Kramarić,0.17964375
+3930167,Croatia,8654,Ante Budimir,39490,Luka Sučić,0.23861712
+3930167,Croatia,5456,Mateo Kovačić,5463,Luka Modrić,0.047361944
+3930167,Albania,54140,Mirlind Daku,133698,Arbër Hoxha,0.03468018
+3930167,Albania,29531,Taulant Sulejmanov,54140,Mirlind Daku,0.13273408
+3930167,Albania,54140,Mirlind Daku,9893,Klaus Gjasula,0.062581755
+3930167,Croatia,39490,Luka Sučić,5456,Mateo Kovačić,0.08401197
+3930168,Germany,5579,Joshua Kimmich,8966,Kai Havertz,0.0723028
+3930168,Germany,3167,Antonio Rüdiger,8966,Kai Havertz,0.17632313
+3930168,Germany,5574,Toni Kroos,9195,Robert Andrich,0.058733784
+3930168,Hungary,46789,Bendegúz Bolla,19316,Roland Sallai,0.060010985
+3930168,Germany,10287,İlkay Gündoğan,39565,Jamal Musiala,0.17679916
+3930168,Hungary,89635,Milos Kerkez,21209,Dominik Szoboszlai,0.062200293
+3930168,Germany,5579,Joshua Kimmich,40724,Florian Wirtz,0.009146902
+3930168,Germany,40724,Florian Wirtz,39565,Jamal Musiala,0.057380453
+3930168,Germany,5579,Joshua Kimmich,3167,Antonio Rüdiger,0.007015708
+3930168,Hungary,19316,Roland Sallai,12921,Barnabás Varga,0.18803331
+3930168,Germany,8221,Jonathan Tah,39565,Jamal Musiala,0.0370909
+3930168,Germany,12407,Maximilian Mittelstädt,10287,İlkay Gündoğan,0.2238691
+3930168,Germany,3053,Leroy Sané,5579,Joshua Kimmich,0.015231439
+3930168,Germany,3053,Leroy Sané,5579,Joshua Kimmich,0.11168318
+3930168,Germany,10287,İlkay Gündoğan,3053,Leroy Sané,0.03144114
+3930168,Germany,3493,Emre Can,23614,Chris Führich,0.027013024
+3930168,Germany,5579,Joshua Kimmich,8546,Niclas Füllkrug,0.2278667
+3930168,Germany,8546,Niclas Füllkrug,3053,Leroy Sané,0.05413388
+3930165,France,3026,Adrien Rabiot,3009,Kylian Mbappé Lottin,0.08037747
+3930165,France,2972,Marcus Thuram,6704,Theo Bernard François Hernández,0.020863526
+3930165,France,3026,Adrien Rabiot,5487,Antoine Griezmann,0.054649312
+3930165,France,5487,Antoine Griezmann,2972,Marcus Thuram,0.06899431
+3930165,Austria,8518,Marcel Sabitzer,24977,Christoph Baumgartner,0.47129205
+3930165,Austria,8518,Marcel Sabitzer,11820,Kevin Danso,0.037411693
+3930165,Austria,24977,Christoph Baumgartner,11821,Stefan Posch,0.021681927
+3930165,France,3961,N'Golo Kanté,5477,Ousmane Dembélé,0.01604397
+3930165,France,6704,Theo Bernard François Hernández,5487,Antoine Griezmann,0.6972375
+3930165,France,5477,Ousmane Dembélé,4445,Jules Koundé,0.07075118
+3930165,France,3961,N'Golo Kanté,2972,Marcus Thuram,0.07894939
+3930165,France,6704,Theo Bernard François Hernández,2972,Marcus Thuram,0.04839009
+3930165,Austria,8506,Konrad Laimer,24977,Christoph Baumgartner,0.1976641
+3930165,France,24778,Eduardo Camavinga,2972,Marcus Thuram,0.19990508
+3930165,France,5487,Antoine Griezmann,3009,Kylian Mbappé Lottin,0.080690145
+3930165,Austria,11821,Stefan Posch,33297,Patrick Wimmer,0.020267555
+3930165,France,3604,Olivier Giroud,2972,Marcus Thuram,0.034579307
+3930164,Belgium,23650,Jeremy Doku,3089,Kevin De Bruyne,0.14977165
+3930164,Slovakia,28032,Ivan Schranz,10919,Juraj Kucka,0.16258486
+3930164,Belgium,3089,Kevin De Bruyne,23650,Jeremy Doku,0.027797548
+3930164,Slovakia,7975,Lukáš Haraslín,34904,Róbert Boženík,0.064620696
+3930164,Belgium,3089,Kevin De Bruyne,48347,Amadou Onana,0.11087667
+3930164,Slovakia,10919,Juraj Kucka,7975,Lukáš Haraslín,0.100932
+3930164,Slovakia,7975,Lukáš Haraslín,10919,Juraj Kucka,0.06432098
+3930164,Slovakia,16879,Dávid Hancko,7975,Lukáš Haraslín,0.02820586
+3930164,Slovakia,6990,Milan Škriniar,16298,Denis Vavro,0.0061508114
+3930164,Belgium,16559,Leandro Trossard,3289,Romelu Lukaku Menama,0.09231648
+3930164,Belgium,3289,Romelu Lukaku Menama,16559,Leandro Trossard,0.09907409
+3930164,Belgium,52218,Johan Bakayoko,3089,Kevin De Bruyne,0.03400005
+3930164,Slovakia,28032,Ivan Schranz,43976,David Strelec,0.12313379
+3930164,Slovakia,28032,Ivan Schranz,10919,Juraj Kucka,0.047570586
+3930164,Belgium,52218,Johan Bakayoko,5633,Yannick Ferreira Carrasco,0.046634816
+3930164,Belgium,3089,Kevin De Bruyne,48347,Amadou Onana,0.034820676
+3930164,Belgium,16275,Ikoma Loïs Openda,3089,Kevin De Bruyne,0.123351954
+3930161,Italy,10992,Gianluca Scamacca,6963,Lorenzo Pellegrini,0.20114782
+3930161,Italy,8181,Nicolò Barella,7156,Federico Chiesa,0.015626727
+3930161,Albania,36885,Armando Broja,41186,Jasir Asani,0.014936902
+3930161,Albania,57303,Kristjan Asllani,7108,Berat Djimsiti,0.05804902
+3930161,Italy,7024,Jorge Luiz Frello Filho,12255,Federico Dimarco,0.015797285
+3930161,Italy,6963,Lorenzo Pellegrini,7480,Alessandro Bastoni,0.1377708
+3930161,Italy,12255,Federico Dimarco,41768,Riccardo Calafiori,0.1803363
+3930161,Italy,7156,Federico Chiesa,6963,Lorenzo Pellegrini,0.050647445
+3930161,Italy,6963,Lorenzo Pellegrini,10992,Gianluca Scamacca,0.08583342
+3930161,Italy,6963,Lorenzo Pellegrini,41768,Riccardo Calafiori,0.10085189
+3930161,Albania,7108,Berat Djimsiti,41186,Jasir Asani,0.023186801
+3930161,Italy,7156,Federico Chiesa,6963,Lorenzo Pellegrini,0.11972189
+3930161,Italy,10992,Gianluca Scamacca,7156,Federico Chiesa,0.03460156
+3930161,Italy,12255,Federico Dimarco,11514,Giovanni Di Lorenzo,0.07586851
+3930161,Albania,57303,Kristjan Asllani,23987,Rey Manaj,0.104034275
+3930161,Albania,133698,Arbër Hoxha,49097,Mario Mitaj,0.030680664
+3930183,Slovakia,7975,Lukáš Haraslín,10919,Juraj Kucka,0.04360604
+3930183,Slovakia,7975,Lukáš Haraslín,16879,Dávid Hancko,0.061454203
+3930183,Romania,34599,Florinel Teodor Coman,24861,Andrei Florin Ratiu,0.083783165
+3930183,Slovakia,7975,Lukáš Haraslín,6990,Milan Škriniar,0.12854967
+3930183,Romania,34599,Florinel Teodor Coman,10916,Nicolae Claudiu Stanciu,0.010006143
+3930183,Slovakia,10919,Juraj Kucka,8967,Ondrej Duda,0.10944717
+3930183,Slovakia,9722,Peter Pekarík,43976,David Strelec,0.087866805
+3930183,Romania,34600,Nicușor Silviu Bancu,31193,Denis Mihai Drăguş,0.045624558
+3930183,Romania,28565,Ianis Hagi,16344,Răzvan Gabriel Marin,0.052743744
+3930183,Romania,34600,Nicușor Silviu Bancu,31193,Denis Mihai Drăguş,0.058865298
+3930183,Slovakia,9722,Peter Pekarík,43976,David Strelec,0.114570245
+3930183,Slovakia,8967,Ondrej Duda,7975,Lukáš Haraslín,0.036418177
+3930183,Slovakia,6798,Stanislav Lobotka,16298,Denis Vavro,0.006518632
+3930175,Belgium,3289,Romelu Lukaku Menama,2954,Youri Tielemans,0.056764796
+3930175,Romania,56905,Dennis Man,16344,Răzvan Gabriel Marin,0.020378055
+3930175,Romania,30913,Marius Mihai Marin,39615,Radu Drăgușin,0.10383942
+3930175,Belgium,23650,Jeremy Doku,2954,Youri Tielemans,0.041907914
+3930175,Belgium,23650,Jeremy Doku,3289,Romelu Lukaku Menama,0.1279859
+3930175,Belgium,3089,Kevin De Bruyne,12306,Dodi Lukebakio,0.078508794
+3930175,Belgium,23650,Jeremy Doku,3077,Jan Vertonghen,0.104912855
+3930175,Belgium,12306,Dodi Lukebakio,23650,Jeremy Doku,0.021825416
+3930175,Belgium,2954,Youri Tielemans,12306,Dodi Lukebakio,0.031616453
+3930175,Romania,16344,Răzvan Gabriel Marin,56905,Dennis Man,0.033510946
+3930175,Belgium,12306,Dodi Lukebakio,3089,Kevin De Bruyne,0.09735306
+3930175,Romania,10916,Nicolae Claudiu Stanciu,31908,Andrei Burcă Andonie,0.11149162
+3930175,Romania,24861,Andrei Florin Ratiu,56905,Dennis Man,0.021334786
+3930175,Belgium,43913,Arthur Theate,3089,Kevin De Bruyne,0.025796724
+3930175,Belgium,3289,Romelu Lukaku Menama,3089,Kevin De Bruyne,0.13007036
+3930175,Romania,10916,Nicolae Claudiu Stanciu,72512,Valentin Mihai Mihăilă,0.039179783
+3930175,Belgium,23650,Jeremy Doku,3289,Romelu Lukaku Menama,0.072152875
+3930175,Belgium,3089,Kevin De Bruyne,3289,Romelu Lukaku Menama,0.16418488
+3930175,Belgium,3089,Kevin De Bruyne,23650,Jeremy Doku,0.11017092
+3930175,Belgium,23650,Jeremy Doku,3089,Kevin De Bruyne,0.025171522
+3930175,Romania,10916,Nicolae Claudiu Stanciu,16344,Răzvan Gabriel Marin,0.005796874
+3930175,Romania,28565,Ianis Hagi,39615,Radu Drăgușin,0.024504332
+3930175,Belgium,114832,Zeno Debast,16559,Leandro Trossard,0.033712856
+3930158,Germany,5579,Joshua Kimmich,40724,Florian Wirtz,0.064226404
+3930158,Germany,8966,Kai Havertz,39565,Jamal Musiala,0.09347519
+3930158,Germany,5574,Toni Kroos,8966,Kai Havertz,0.061890993
+3930158,Germany,5579,Joshua Kimmich,10287,İlkay Gündoğan,0.08211112
+3930158,Germany,8221,Jonathan Tah,3167,Antonio Rüdiger,0.006107928
+3930158,Germany,12407,Maximilian Mittelstädt,3167,Antonio Rüdiger,0.07437212
+3930158,Germany,5574,Toni Kroos,3097,Pascal Groß,0.030512892
+3930158,Germany,5574,Toni Kroos,5579,Joshua Kimmich,0.01540596
+3930158,Germany,12407,Maximilian Mittelstädt,40724,Florian Wirtz,0.11507621
+3930158,Germany,5574,Toni Kroos,40724,Florian Wirtz,0.020383658
+3930158,Germany,5579,Joshua Kimmich,3053,Leroy Sané,0.07334591
+3930158,Germany,5579,Joshua Kimmich,3053,Leroy Sané,0.026378801
+3930158,Germany,8546,Niclas Füllkrug,3053,Leroy Sané,0.030833129
+3930158,Germany,5562,Thomas Müller,3493,Emre Can,0.0499945
