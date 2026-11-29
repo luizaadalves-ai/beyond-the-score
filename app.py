@@ -11,7 +11,7 @@ ROOT=Path(__file__).resolve().parent
 R=ROOT/'results'
 st.set_page_config(page_title='Beyond the Score | Football Intelligence',page_icon='⚽',layout='wide')
 st.markdown('''<style>
-.block-container {max-width: 1280px; padding-top: 2rem;}
+.block-container {max-width: 1280px; padding-top: 4rem;}
 [data-testid="stMetric"] {border:1px solid rgba(128,128,128,.25);border-radius:12px;padding:14px;}
 .smallnote {font-size:0.85rem;opacity:.75;}
 </style>''',unsafe_allow_html=True)
@@ -55,6 +55,36 @@ def add_action_breakdown(players, player_matches, event_data):
             vals=out.loc[idx,'non_goal_wpa_per90']
             out.loc[idx,'position_percentile']=100*(vals.rank(method='average')-.5)/len(vals)
     return out
+
+def peer_percentile(reference, who, field, minimum=180, reverse=False):
+    """Fixed positional reference; exclude short samples from profile percentiles."""
+    if who.minutes < minimum or pd.isna(who[field]):
+        return np.nan
+    ref=reference.loc[(reference.position==who.position)&(reference.minutes>=minimum),field].dropna()
+    if ref.empty:
+        return np.nan
+    pct=100*((ref<who[field]).sum()+.5*(ref==who[field]).sum())/len(ref)
+    return 100-pct if reverse else pct
+
+PROFILE_AXES=[('Non-goal WPA','non_goal_wpa_per90',False),
+              ('Progression','progressions_per90',False),
+              ('Ball regains','regains_per90',False),
+              ('Few selected losses','losses_per90',True),
+              ('Chance creation','xg_assisted_per90',False)]
+
+def player_action_values(player_matches, event_data, who):
+    """Aggregate the same credited events as the player totals, in pp per 90."""
+    keys=['match_id','team','player_id']
+    valid=player_matches.loc[(player_matches.minutes>0)&(player_matches.player_id==who.player_id)&(player_matches.team==who.team),keys].drop_duplicates()
+    ev=event_data.dropna(subset=['player_id']).merge(valid,on=keys,how='inner').copy()
+    goal=ev['is_goal'].astype(str).str.strip().str.lower().isin(['true','1','1.0'])
+    ev['Action']=ev.event.fillna('Unknown').astype(str)
+    ev.loc[goal,'Action']='Goal event'
+    ev.loc[(~goal)&(ev.Action=='Shot'),'Action']='Non-goal shot'
+    out=ev.groupby('Action',as_index=False).agg(wpa=('wpa','sum'),Events=('wpa','size'))
+    out['WPA / 90 (pp)']=out.wpa*9000/who.minutes
+    out['Player']=who.player+' · '+who.team
+    return out[['Action','Player','WPA / 90 (pp)','Events']]
 
 p=add_action_breakdown(p,pm,events)
 if p.wpa_breakdown_error.max()>1e-8:
@@ -126,28 +156,56 @@ with tabs[1]:
         i=st.selectbox('Select a player',eligible.index,format_func=lambda x:eligible.loc[x,'label']);r=eligible.loc[i]
         st.subheader(r.player);st.caption(f'{r.team}  •  {r.position}  •  {r.minutes:.0f} minutes  •  {r.matches} matches')
         c1,c2,c3,c4=st.columns(4)
-        c1.metric('WPA / 90 (pp)',fmt(r.wpa_per90,100));c2.metric('WAA proxy',fmt(r.waa));c3.metric('xG assisted / 90',fmt(r.xg_assisted_per90));c4.metric('Teammate xG uplift',fmt(r.teammate_uplift))
+        c1.metric('WPA / 90 (pp)',fmt(r.wpa_per90,100));c2.metric('WAA proxy',fmt(r.waa));c3.metric('xG assisted / 90',fmt(r.xg_assisted_per90));c4.metric('Teammate xG on/off',fmt(r.teammate_uplift))
+        st.caption('Teammate xG on/off is a descriptive difference in eligible partial appearances, not a causal impact. N/A means insufficient exposure.')
         peers=eligible[(eligible.position==r.position)&(eligible.player_id!=r.player_id)&(eligible.minutes>=90)]
         if not peers.empty:
             j=st.selectbox('Compare with a positional peer',peers.index,format_func=lambda x:eligible.loc[x,'label']);s=eligible.loc[j]
-            metrics={'WPA / 90 (pp)':('wpa_per90',100),'WAA proxy (total)':('waa',1),'xG assisted / 90':('xg_assisted_per90',1),
+            metrics={'WPA / 90 (pp)':('wpa_per90',100),
+                     'Non-goal WPA / 90 (pp)':('non_goal_wpa_per90',100),
+                     'Goal-event WPA / 90 (pp)':('goal_wpa_per90',100),
+                     'WAA proxy (total)':('waa',1),'xG assisted / 90':('xg_assisted_per90',1),
                      'Progressions / 90':('progressions_per90',1),'Regains / 90':('regains_per90',1),'Losses / 90':('losses_per90',1)}
             rows=[]
             for k,(field,factor) in metrics.items():
-                rows.append({'Metric':k,r.player:fmt(r[field],factor),s.player:fmt(s[field],factor)})
+                rows.append({'Metric':k,r.player+' · '+r.team:fmt(r[field],factor),s.player+' · '+s.team:fmt(s[field],factor)})
             st.table(pd.DataFrame(rows))
-            values=[]
-            for who in [r,s]:
-                for label,(field,_) in metrics.items():
-                    if field=='waa':continue
-                    ref=eligible[(eligible.position==who.position)&(eligible.minutes>=90)][field].dropna()
-                    if len(ref) and pd.notna(who[field]):
-                        percentile=100*((ref<who[field]).sum()+.5*(ref==who[field]).sum())/len(ref)
-                        if field=='losses_per90':percentile=100-percentile
-                        values.append({'Player':who.player,'Metric':label,'Percentile':percentile})
-            if values:
-                fig=px.bar(pd.DataFrame(values),x='Metric',y='Percentile',color='Player',barmode='group',range_y=[0,100]);fig.update_layout(height=360,margin=dict(t=10));st.plotly_chart(fig,use_container_width=True)
-                st.caption('Percentiles are based on Euro 2024 positional peers with at least 90 minutes. Higher is better; loss percentile is reversed.')
+            st.subheader('Positional performance profile')
+            if min(r.minutes,s.minutes)<180:
+                st.info('Choose two players with at least 180 minutes to display the percentile radar.')
+            else:
+                theta=[a[0] for a in PROFILE_AXES]
+                fig=go.Figure()
+                for who,color,fill in [(r,'#28B8A7','rgba(40,184,167,0.16)'),(s,'#6FA8F0','rgba(111,168,240,0.12)')]:
+                    vals=[peer_percentile(p,who,field,reverse=rev) for _,field,rev in PROFILE_AXES]
+                    if not np.all(np.isfinite(vals)):
+                        continue
+                    fig.add_trace(go.Scatterpolar(r=vals+[vals[0]],theta=theta+[theta[0]],name=who.player+' · '+who.team,
+                        fill='toself',fillcolor=fill,line=dict(color=color,width=3),
+                        hovertemplate='%{theta}: %{r:.1f} percentile<extra>%{fullData.name}</extra>'))
+                if fig.data:
+                    fig.update_layout(polar=dict(radialaxis=dict(visible=True,range=[0,100],tickvals=[0,25,50,75,100]),angularaxis=dict(direction='clockwise')),
+                        height=440,margin=dict(t=40,b=55,l=75,r=75),legend=dict(orientation='h',y=-.12))
+                    st.plotly_chart(fig,use_container_width=True)
+                    st.caption('Percentiles within position, using all Euro 2024 peers with at least 180 nominal minutes. Higher values indicate higher observed rates (or fewer selected losses), not necessarily greater skill. The profile includes correlated metrics and is not an overall rating.')
+                else:
+                    st.info('Not enough observations for a complete percentile profile.')
+            st.subheader('What drives their modelled WPA?')
+            breakdown=pd.concat([player_action_values(pm,events,r),player_action_values(pm,events,s)],ignore_index=True)
+            if breakdown.empty:
+                st.info('No credited events in the selected appearances.')
+            else:
+                # Display every action category for each player, including zeros for unobserved categories.
+                names=[r.player+' · '+r.team,s.player+' · '+s.team]
+                order=breakdown.groupby('Action')['WPA / 90 (pp)'].apply(lambda x:x.abs().sum()).sort_values(ascending=False).index.tolist()
+                chart=breakdown.set_index(['Player','Action']).reindex(pd.MultiIndex.from_product([names,order],names=['Player','Action']),fill_value=0).reset_index()
+                fig=px.bar(chart,x='WPA / 90 (pp)',y='Action',color='Player',barmode='group',orientation='h',
+                    category_orders={'Action':order,'Player':names},color_discrete_sequence=['#28B8A7','#6FA8F0'],hover_data=['Events'])
+                fig.update_yaxes(categoryorder='array',categoryarray=order,autorange='reversed')
+                fig.add_vline(x=0,line_width=1,line_color='gray')
+                fig.update_layout(height=max(340,68*len(order)),margin=dict(t=10,l=0,r=10,b=10),legend=dict(orientation='h',y=-.15))
+                st.plotly_chart(fig,use_container_width=True)
+                st.caption('Signed, additive contributions of recorded event types. Goal events include the full probability update, including their shot xG. The sum equals the player\'s WPA per 90 (before rounding). This explains the model attribution, not an isolated causal effect.')
         st.subheader('Beyond the goals: action-value breakdown')
         b1,b2,b3=st.columns(3)
         b1.metric('Non-goal WPA / 90 (pp)',fmt(r.non_goal_wpa_per90,100))
@@ -179,7 +237,7 @@ with tabs[2]:
     fig=go.Figure()
     for key,label,color in [('home_win',mr.home,'#20998f'),('draw','Draw','#939ca5'),('away_win',mr.away,'#d78044')]:
         fig.add_trace(go.Scatter(x=cc.minute,y=cc[key]*100,name=label,line=dict(color=color,width=2),mode='lines'))
-    for t in ee.loc[ee.is_goal.astype(bool),'minute'].unique():fig.add_vline(x=float(t),line_width=1,line_dash='dot',line_color='gray')
+    for t in ee.loc[ee.is_goal.astype(str).str.strip().str.lower().isin(['true','1','1.0']),'minute'].unique():fig.add_vline(x=float(t),line_width=1,line_dash='dot',line_color='gray')
     fig.update_layout(xaxis_title='Nominal match minute',yaxis_title='Estimated probability (%)',yaxis_range=[0,100],height=430,hovermode='x unified',legend_orientation='h',margin=dict(t=15));st.plotly_chart(fig,use_container_width=True)
     st.caption('Dotted lines mark goals. At minute 45/90, stoppage events share the same nominal time. Probability is an estimate, not the known final outcome.')
     a,b=st.columns(2)
