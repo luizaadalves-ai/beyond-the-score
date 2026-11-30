@@ -1,6 +1,7 @@
 """Beyond the Score | Streamlit site. Run build.py first, then streamlit run app.py."""
 from pathlib import Path
 import json
+from html import escape
 import numpy as np
 import pandas as pd
 import plotly.express as px
@@ -10,15 +11,120 @@ import streamlit as st
 ROOT=Path(__file__).resolve().parent
 R=ROOT/'results'
 st.set_page_config(page_title='Beyond the Score | Football Intelligence',page_icon='⚽',layout='wide')
+# Visual system: keep the original Streamlit theme and make the interface
+# cohesive even when only app.py is replaced in the existing repository.
+MINT = '#28B8A7'
+BLUE = '#6FA8F0'
+GOLD = '#E3AE61'
+px.defaults.color_discrete_sequence = [MINT, BLUE, GOLD, '#AFA4F5', '#EA8D94']
+
 st.markdown('''<style>
-.block-container {max-width: 1280px; padding-top: 6rem;}
-[data-testid="stMetric"] {border:1px solid rgba(128,128,128,.25);border-radius:12px;padding:14px;}
-.smallnote {font-size:0.85rem;opacity:.75;}
+:root {--bts-ink:#E6EDF3;--bts-muted:#B3C2CF;--bts-accent:#6DE4C7;--bts-border:#2A3D4D;--bts-panel:#16232F;}
+.stApp {background:#101923;}
+[data-testid="stHeader"] {background:rgba(16,25,35,.90);backdrop-filter:blur(12px);}
+.block-container {max-width:1450px;padding-top:3.7rem;padding-bottom:3.5rem;}
+[data-testid="stSidebar"] {background:linear-gradient(180deg,#172A33 0%,#15222E 55%,#111C27 100%);border-right:1px solid #2A3D4D;}
+[data-testid="stSidebar"] [data-testid="stMetric"] {min-height:0;padding:13px 15px;}
+[data-testid="stSidebar"] [data-testid="stMetricValue"] {font-size:1.75rem;}
+[data-testid="stMetric"] {background:linear-gradient(145deg,#1B2C38,#15232F);border:1px solid #304554;border-radius:16px;padding:18px 19px;min-height:112px;box-shadow:0 6px 18px rgba(0,0,0,.08);position:relative;}
+[data-testid="stMetric"]::before {content:"";position:absolute;left:18px;top:-1px;width:33px;height:2px;background:#6DE4C7;border-radius:3px;}
+[data-testid="stMetricLabel"] {color:#CAD6E0;white-space:normal;}
+[data-testid="stMetricLabel"] p {font-size:.87rem;font-weight:600;white-space:normal;}
+[data-testid="stMetricValue"] {font-size:clamp(1.6rem,2.4vw,2.35rem);font-weight:750;letter-spacing:-.04em;font-variant-numeric:tabular-nums;}
+[data-testid="stCaptionContainer"] {color:#B3C2CF;}
+[data-testid="stCaptionContainer"] p {line-height:1.55;}
+.stMarkdown p {line-height:1.62;}
+h1,h2,h3 {letter-spacing:-.027em;}
+h2 {font-weight:750!important;}
+h3 {font-weight:690!important;}
+[data-testid="stTabs"] [role="tablist"] {gap:6px;border-bottom:1px solid #2A3D4D;padding:6px 0 11px;}
+[data-testid="stTabs"] [role="tab"] {height:auto;min-height:42px;padding:10px 15px;border-radius:8px;color:#B3C2CF;white-space:nowrap;}
+[data-testid="stTabs"] [role="tab"] p {font-size:.88rem;font-weight:650;}
+[data-testid="stTabs"] [role="tab"][aria-selected="true"] {background:#203A3A;color:#8CF0D6;}
+[data-testid="stTabs"] [role="tab"]:hover {background:#1E303F;color:#E6EDF3;}
+[data-testid="stTabContent"] {padding-top:12px;}
+[data-testid="stExpander"] {background:#172530;border:1px solid #304554;border-radius:12px;overflow:hidden;}
+[data-testid="stExpander"] summary {padding-top:13px;padding-bottom:13px;}
+[data-testid="stDataFrame"], [data-testid="stTable"] {border:1px solid #304554;border-radius:12px;overflow:hidden;}
+[data-testid="stPlotlyChart"] {background:#14212C;border:1px solid #2A3D4D;border-radius:16px;padding:8px;}
+[data-testid="stDownloadButton"] button {border:1px solid #4BBFAE;background:#1B3939;color:#A2F3DE;border-radius:9px;font-weight:650;}
+[data-testid="stDownloadButton"] button:hover {border-color:#9CF6DC;background:#254C49;color:#fff;}
+[data-baseweb="select"] > div {border-radius:9px;}
+[data-testid="stAlert"] {border-radius:10px;}
+.bts-hero {position:relative;overflow:hidden;isolation:isolate;min-height:218px;background:radial-gradient(ellipse at 92% 20%,rgba(44,150,119,.19),transparent 58%),linear-gradient(120deg,#102C31,#162631 60%,#142E31);border:1px solid #33564E;border-radius:20px;padding:30px 34px 28px;margin:0 0 4px;box-shadow:0 15px 35px rgba(0,0,0,.14);}
+.bts-hero-copy {position:relative;z-index:2;max-width:70%;}
+.bts-kicker {display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.73rem;letter-spacing:.15em;font-weight:750;color:#8EECD3;text-transform:uppercase;}
+.bts-dot {display:inline-block;width:7px;height:7px;border-radius:50%;background:#75E6BD;box-shadow:0 0 10px rgba(117,230,189,.5);}
+.bts-wordmark {font-size:clamp(2.1rem,4vw,3.8rem);line-height:1.02;letter-spacing:-.065em;font-weight:820;color:#F4F9F9;margin:17px 0 9px;}
+.bts-wordmark span {color:#86F0D1;}
+.bts-tagline {font-size:clamp(1.03rem,1.65vw,1.38rem);font-weight:650;letter-spacing:-.025em;color:#F0F6F5;margin:0 0 9px;}
+.bts-intro {max-width:600px;font-size:.96rem;line-height:1.6;color:#BDD1D2;margin:0;}
+.bts-pitch {position:absolute;width:37%;height:100%;right:0;top:0;z-index:0;opacity:.75;pointer-events:none;}
+.bts-footnote {font-size:.78rem;color:#B3C2CF;line-height:1.5;margin:0;}
+.bts-section {display:flex;align-items:center;gap:9px;color:#8CEACF;font-size:.72rem;letter-spacing:.15em;font-weight:750;text-transform:uppercase;margin:15px 0 -7px;}
+.bts-section:before {content:"";width:18px;height:2px;background:#6DE4C7;display:block;}
+.bts-feature {border:1px solid #304554;background:linear-gradient(145deg,#192D35,#14222E);padding:19px;border-radius:14px;min-height:188px;}
+.bts-feature-number {font-size:.78rem;font-weight:800;letter-spacing:.12em;color:#8CEACF;}
+.bts-feature-title {font-size:1.12rem;font-weight:750;color:#F0F7F9;margin:10px 0 6px;line-height:1.3;}
+.bts-feature-copy {font-size:.90rem;line-height:1.55;color:#C1D1D9;}
+.bts-scoreboard {background:linear-gradient(110deg,#172F36,#1A2835);border:1px solid #33564E;border-radius:16px;padding:20px 24px;text-align:center;}
+.bts-score-grid {display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;}
+.bts-team {font-size:clamp(1rem,2vw,1.5rem);font-weight:700;color:#EEF6F5;overflow-wrap:anywhere;}
+.bts-score {font-size:clamp(2rem,4vw,3.3rem);line-height:1.1;font-weight:800;letter-spacing:-.035em;color:#8CEACF;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.bts-scoreboard .bts-kicker {justify-content:center;margin-bottom:12px;}
+.bts-scoreboard .bts-footnote {margin-top:12px;}
+.bts-side-label {font-size:.72rem;letter-spacing:.13em;color:#8CEACF;font-weight:750;margin:4px 0 0;}
+.bts-side-brand {font-size:1.25rem;font-weight:800;letter-spacing:-.04em;margin:4px 0 10px;line-height:1.2;color:#F2F9F7;}
+@media (max-width:850px) {.block-container{padding-top:3.4rem;} .bts-hero{padding:24px;} .bts-hero-copy{max-width:90%;} .bts-pitch{opacity:.22;width:55%;} .bts-feature{min-height:0;} [data-testid="stTabs"] [role="tab"]{padding:9px 10px;}}
+@media (max-width:520px) {.block-container{padding-left:1rem;padding-right:1rem;} .bts-hero-copy{max-width:100%;} .bts-hero{padding:22px 18px;min-height:0;} .bts-pitch{opacity:.12;width:80%;} .bts-scoreboard{padding:16px 10px;} .bts-score-grid{gap:7px;} [data-testid="stMetric"]{min-height:0;padding:14px;} }
 </style>''',unsafe_allow_html=True)
-st.caption('BEYOND THE SCORE  /  FOOTBALL INTELLIGENCE  /  EURO 2024')
-st.title('Beyond the Score')
-st.subheader('Measure the game, not just the goals.')
-st.write('Explore how players may help their teams win, compare players with similar roles, and see how the chances of winning changed during Euro 2024.')
+
+# Purely decorative pitch diagram, drawn in vector markup. No external images.
+st.markdown('''<section class="bts-hero" aria-label="Beyond the Score, Euro 2024 football analytics">
+  <div class="bts-hero-copy">
+    <div class="bts-kicker"><span class="bts-dot"></span> EURO 2024 &nbsp; / &nbsp; FOOTBALL ANALYTICS</div>
+    <div class="bts-wordmark">Beyond <span>the Score</span></div>
+    <p class="bts-tagline">Measure the game, not just the goals.</p>
+    <p class="bts-intro">Explore how players may help their teams win, compare players with similar roles, and follow the turning points of Euro 2024.</p>
+  </div>
+  <svg class="bts-pitch" aria-hidden="true" viewBox="0 0 380 230" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <g transform="translate(100 -22) rotate(-13 180 140)" fill="none" stroke="#78C7AE" stroke-opacity=".32" stroke-width="1.1">
+      <rect x="12" y="10" width="310" height="245" rx="3"/><line x1="167" y1="10" x2="167" y2="255"/>
+      <circle cx="167" cy="132.5" r="37"/><circle cx="167" cy="132.5" r="2" fill="#78C7AE"/>
+      <rect x="12" y="61" width="54" height="143"/><rect x="12" y="104" width="19" height="57"/>
+      <rect x="268" y="61" width="54" height="143"/><rect x="303" y="104" width="19" height="57"/>
+      <path d="M66 103 A37 37 0 0 1 66 162 M268 103 A37 37 0 0 0 268 162"/>
+    </g>
+    <g stroke="#8AF0CF" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 6" opacity=".55" fill="none">
+      <path d="M76 190 Q122 134 165 152 T236 82 T334 48"/>
+    </g>
+    <g fill="#9EF1D4" stroke="#173B36" stroke-width="2"><circle cx="76" cy="190" r="5"/><circle cx="165" cy="152" r="6"/><circle cx="236" cy="82" r="6"/><circle cx="334" cy="48" r="7"/></g>
+    <g fill="none" stroke="#9EF1D4" stroke-opacity=".25"><circle cx="334" cy="48" r="15"/><circle cx="334" cy="48" r="24"/></g>
+  </svg>
+</section>''',unsafe_allow_html=True)
+
+def section_label(text):
+    st.markdown(f'<div class="bts-section">{escape(text)}</div>',unsafe_allow_html=True)
+
+def feature_card(number,title,description):
+    st.markdown(f'<div class="bts-feature"><div class="bts-feature-number">{escape(number)}</div>'
+                f'<div class="bts-feature-title">{escape(title)}</div>'
+                f'<div class="bts-feature-copy">{escape(description)}</div></div>',unsafe_allow_html=True)
+
+def show_chart(fig):
+    """Apply one visual theme without changing the underlying chart data or scales."""
+    fig.update_layout(template='plotly_dark',paper_bgcolor='rgba(0,0,0,0)',
+        plot_bgcolor='rgba(0,0,0,0)',font=dict(family='Arial, sans-serif',color='#D7E3EB',size=12),
+        colorway=[MINT,BLUE,GOLD,'#AFA4F5','#EA8D94'],
+        hoverlabel=dict(bgcolor='#243846',bordercolor='#476375',font=dict(color='#F1F7F9',size=13)),
+        legend=dict(bgcolor='rgba(0,0,0,0)',font=dict(size=11,color='#D7E3EB')),
+        bargap=.25)
+    fig.update_xaxes(gridcolor='rgba(150,175,190,.13)',zerolinecolor='#59717D',automargin=True)
+    fig.update_yaxes(gridcolor='rgba(150,175,190,.13)',zerolinecolor='#59717D',automargin=True)
+    fig.update_traces(marker_line_width=0,selector=dict(type='bar'))
+    st.plotly_chart(fig,use_container_width=True,theme=None,
+        config=dict(displaylogo=False,responsive=True,modeBarButtonsToRemove=['lasso2d','select2d']))
+
 required=['players.csv','player_matches.csv','events.csv','timeline.csv','matches.csv','links.csv','evaluation.json','calibration.csv']
 missing=[f for f in required if not (R/f).exists()]
 if missing:
@@ -92,6 +198,8 @@ if p.wpa_breakdown_error.max()>1e-8:
     st.stop()
 logo=ROOT/'assets'/'statsbomb-logo.png'
 with st.sidebar:
+    st.markdown('<div class="bts-side-label">TOURNAMENT LAB</div><div class="bts-side-brand">Beyond the Score</div>',unsafe_allow_html=True)
+    st.divider()
     st.header('Dataset')
     st.caption('Men’s international football · UEFA Euro 2024 · regulation time only')
     st.metric('Training matches',evals['train_matches'])
@@ -101,6 +209,7 @@ with st.sidebar:
     else: st.caption('Before public sharing, add the official StatsBomb logo as assets/statsbomb-logo.png (see README).')
     st.caption('Independent educational project. No affiliation with clubs or StatsBomb.')
 
+section_label('Tournament at a glance')
 col1,col2,col3=st.columns(3)
 col1.metric('Matches analysed',len(m),help='Euro 2024 matches used for testing and player analysis, not for model training.');col2.metric('Players with minutes',len(p),help='Players who appeared during regulation time, including goalkeepers and short appearances.')
 base_loss=evals['baseline']['log_loss'];enh_loss=evals['enhanced']['log_loss']
@@ -332,6 +441,7 @@ RANK_BY_GUIDE = {
 }
 
 with overview_tab:
+    section_label('01 / Overview')
     st.header('Discover the value beyond goals')
     st.write('Scoring is only part of football. Players also move the ball forward, win it back and help others get chances to score. This site uses past matches to estimate how selected actions relate to a team’s chances of winning.')
     st.caption('For anyone curious about football, including people who look for new players for a team. These numbers help you ask better questions; they cannot tell you everything about a player.')
@@ -352,8 +462,12 @@ with overview_tab:
             chart=px.bar(composition,x='Ranking',y='Players',color='Position',barmode='stack',
                 color_discrete_map={'Defender':'#28B8A7','Midfielder':'#6FA8F0','Forward':'#E3AE61'},
                 category_orders={'Ranking':['Total WPA / 90','Non-goal WPA / 90'],'Position':['Defender','Midfielder','Forward']})
-            chart.update_layout(height=315,margin=dict(t=15,l=0,r=0,b=10),xaxis_title=None,legend=dict(orientation='h',y=-.18),yaxis=dict(range=[0,10],dtick=2,title='Top 10 players'))
-            st.plotly_chart(chart,use_container_width=True)
+            chart.update_traces(texttemplate='%{y}',textposition='inside',insidetextanchor='middle',textfont=dict(color='#10242B',size=14))
+            for trace in chart.data:
+                trace.text=[str(int(v)) if v else '' for v in trace.y]
+                trace.texttemplate='%{text}'
+            chart.update_layout(height=335,margin=dict(t=16,l=8,r=8,b=30),xaxis_title=None,legend=dict(orientation='h',y=-.20),yaxis=dict(range=[0,10],dtick=2,title='Top 10 players'))
+            show_chart(chart)
         with right:
             st.markdown('**Players who stand out in these measures**')
             leader=reference.sort_values('non_goal_wpa_per90',ascending=False).iloc[0]
@@ -370,18 +484,18 @@ with overview_tab:
         ('02 · Player comparison','Compare two players with the same job, see which actions explain their scores, and explore the chances their teammates created.'),
         ('03 · Match replay','Watch how each team’s estimated chances of winning, tying or losing change as the match unfolds.')]):
         with col:
-            st.markdown(f'**{name}**')
-            st.write(desc)
+            number,title=name.split(' · ',1)
+            feature_card(number,title,desc)
     st.subheader('How the model works')
     steps=st.columns(3)
     for col,(name,desc) in zip(steps,[('Historical events','World Cups 2018 and 2022 and Euro 2020.'),('Machine learning','The computer learns from past games to estimate the chances of a win, tie or loss. The statistical method is called multinomial logistic regression.'),('Before and after an action','Compare the estimated chance of winning just before and just after an action, keeping the match time the same.')]):
         with col:
-            st.markdown(f'**{name}**')
-            st.write(desc)
+            feature_card('MODEL',name,desc)
     st.info('A player’s numbers also depend on their team, opponents and role. A high score is not proof that they are the better player. See Methodology for more detail.')
     st.caption('Data: StatsBomb Open Data. Independent educational analysis.')
 
 with guide_tab:
+    section_label('02 / Learn the metrics')
     st.header('Understand the numbers')
     st.write('New to football or statistics? Start here. Every number is explained in everyday English, with examples and what to look for when comparing players.')
     st.subheader('Three concepts to know first')
@@ -451,6 +565,7 @@ with guide_tab:
     st.caption('Examples with hypothetical probabilities and shots illustrate the concepts. The interactive player example uses the loaded Euro 2024 results.')
 
 with ranking_tab:
+    section_label('03 / Explore players')
     st.header('Who contributed most?')
     st.caption('WPA = changes in the estimated chance of winning. xG = quality of shooting chances, measured in expected goals. pp = percentage points. / 90 = average for 90 minutes. Open Metrics guide for examples.')
     reference=p[(p.minutes>=180)&p.position.isin(['Defender','Midfielder','Forward'])]
@@ -484,7 +599,7 @@ with ranking_tab:
                    category_orders={'label':q['label'].tolist()},
                    color_discrete_map={'Defender':'#28B8A7','Midfielder':'#6FA8F0','Forward':'#E3AE61'})
         fig.update_yaxes(categoryorder='array',categoryarray=q['label'].tolist(),autorange='reversed')
-        fig.update_layout(height=520,margin=dict(l=0,r=10,t=15,b=0),legend_title_text='Position');st.plotly_chart(fig,use_container_width=True)
+        fig.update_layout(height=max(360,35*len(q)+110),margin=dict(l=12,r=18,t=15,b=18),legend_title_text='Position',legend=dict(orientation='h',y=-.13));show_chart(fig)
         if metric=='position_percentile':
             st.caption('The comparison is against players with the same role and at least 180 minutes. A player with fewer minutes does not get a rank here.')
         if metric=='teammate_uplift':
@@ -501,6 +616,7 @@ with ranking_tab:
         st.download_button('Download filtered player data',f.to_csv(index=False),'player_ranking.csv','text/csv')
 
 with comparison_tab:
+    section_label('04 / Compare profiles')
     st.header('Player profile & peer comparison')
     st.caption('WPA tells you how the team’s estimated chance of winning changed after a player’s actions. xG tells you how good shooting chances were. Open Metrics guide for simple examples.')
     eligible=p[(p.minutes>=45)&(~p.position.isin(['Goalkeeper','Unknown']))].copy()
@@ -511,7 +627,7 @@ with comparison_tab:
         i=st.selectbox('Select a player',eligible.index,format_func=lambda x:eligible.loc[x,'label']);r=eligible.loc[i]
         st.subheader(r.player);st.caption(f'{r.team}  •  {r.position}  •  {r.minutes:.0f} minutes  •  {r.matches} matches')
         c1,c2,c3,c4=st.columns(4)
-        c1.metric('WPA / 90 (pp)',fmt(r.wpa_per90,100),help=RANKING_GUIDE['WPA / 90 (pp)'][0]);c2.metric('WAA proxy (pp above average)',fmt(r.waa,100),help=RANKING_GUIDE['WAA proxy (pp above average)'][1]);c3.metric('xG assisted / 90',fmt(r.xg_assisted_per90),help=RANKING_GUIDE['xG assisted / 90'][0]);c4.metric('Teammate xG on/off',fmt(r.teammate_uplift),help=RANKING_GUIDE['On/off xG diff / 90'][0])
+        c1.metric('WPA / 90 (pp)',fmt(r.wpa_per90,100),help=RANKING_GUIDE['WPA / 90 (pp)'][0]);c2.metric('Above-average WPA (pp)',fmt(r.waa,100),help=RANKING_GUIDE['WAA proxy (pp above average)'][1]);c3.metric('xG assisted / 90',fmt(r.xg_assisted_per90),help=RANKING_GUIDE['xG assisted / 90'][0]);c4.metric('Teammate xG on/off',fmt(r.teammate_uplift),help=RANKING_GUIDE['On/off xG diff / 90'][0])
         st.caption('This compares chances created by teammates with and without the player in qualifying matches. It does not prove the player caused the difference. N/A means there was not enough comparable time.')
         with st.expander('What do this player’s numbers actually mean?'):
             show_player_readings(r)
@@ -550,7 +666,7 @@ with comparison_tab:
                         radialaxis=dict(visible=True,range=[0,100],tickvals=[0,25,50,75,100],gridcolor='#526273',linecolor='#526273',tickfont=dict(color='#B5C4D1')),
                         angularaxis=dict(direction='clockwise',gridcolor='#526273',linecolor='#526273',tickfont=dict(color='#E6EDF3'))),
                         height=440,margin=dict(t=45,b=55,l=85,r=85),legend=dict(orientation='h',y=-.12))
-                    st.plotly_chart(fig,use_container_width=True)
+                    show_chart(fig)
                     st.caption('The reference group is players in the same position with at least 180 minutes. The shape helps you see different playing styles; it is not a complete skill rating.')
                 else:
                     st.info('Not enough observations for a complete percentile profile.')
@@ -569,7 +685,7 @@ with comparison_tab:
                 fig.update_yaxes(categoryorder='array',categoryarray=order,autorange='reversed')
                 fig.add_vline(x=0,line_width=1,line_color='gray')
                 fig.update_layout(height=max(340,68*len(order)),margin=dict(t=10,l=0,r=10,b=10),legend=dict(orientation='h',y=-.15))
-                st.plotly_chart(fig,use_container_width=True)
+                show_chart(fig)
                 st.caption('Add the positive and negative bars to get the player\'s WPA per 90 (before rounding). This shows how the computer arrived at the score, not what would happen if the player were replaced.')
         st.subheader('Beyond the goals: action-value breakdown')
         b1,b2,b3=st.columns(3)
@@ -582,30 +698,34 @@ with comparison_tab:
         outgoing=links[(links.passer_id==r.player_id)&(links.team==r.team)]
         if not outgoing.empty:
             partners=outgoing.groupby('shooter',as_index=False).agg(xG=('xg','sum'),Shots=('xg','size')).sort_values('xG')
-            fig=px.bar(partners,x='xG',y='shooter',orientation='h',hover_data=['Shots'],labels={'shooter':'Teammate','xG':'Non-penalty xG from assisted shots'});fig.update_layout(height=max(280,55*len(partners)));st.plotly_chart(fig,use_container_width=True)
+            fig=px.bar(partners,x='xG',y='shooter',orientation='h',hover_data=['Shots'],labels={'shooter':'Teammate','xG':'Non-penalty xG from assisted shots'});fig.update_layout(height=max(280,55*len(partners)));show_chart(fig)
         else:st.info('No recorded non-penalty shot assists for this player in the selected dataset.')
         if pd.notna(r.teammate_uplift):
-            g=go.Figure(go.Bar(x=['Player on pitch','Player off pitch'],y=[r.teammate_xg_on_per90,r.teammate_xg_off_per90]));g.update_layout(yaxis_title='Other teammates’ xG per 90',height=280,margin=dict(t=10));st.plotly_chart(g,use_container_width=True)
+            g=go.Figure(go.Bar(x=['Player on pitch','Player off pitch'],y=[r.teammate_xg_on_per90,r.teammate_xg_off_per90],marker_color=[MINT,BLUE]));g.update_layout(yaxis_title='Other teammates’ xG per 90',height=280,margin=dict(t=10));show_chart(g)
             st.caption(f'Eligible appearances: {r.on_minutes:.0f} on-pitch vs {r.off_minutes:.0f} off-pitch nominal minutes. Other factors may explain the difference; it does not prove that the player caused it.')
         else:st.info(f'Not enough comparable on/off minutes: {r.on_minutes:.0f} eligible on / {r.off_minutes:.0f} eligible off. Only appearances with at least 10 minutes in each condition count; at least 45 aggregate minutes per condition are required.')
         st.subheader('Match-by-match contribution')
         z=pm[(pm.player_id==r.player_id)&(pm.team==r.team)].merge(m[['match_id','home','away','date']],on='match_id').sort_values('date')
         z['Match']=z.home+' vs '+z.away;z['WPA (pp)']=z.wpa*100
-        st.plotly_chart(px.bar(z,x='Match',y='WPA (pp)',hover_data=['minutes','goals']),use_container_width=True)
+        show_chart(px.bar(z,x='Match',y='WPA (pp)',hover_data=['minutes','goals']))
 
 with replay_tab:
+    section_label('05 / Match analysis')
     st.header('Replay the turning points')
     st.caption('The lines are estimated probabilities of each final result. Hover to inspect a moment; the three probabilities sum to 100%. A probability is not a guarantee.')
     mm=m.sort_values(['date','match_id']).reset_index(drop=True)
     midx=st.selectbox('Select a match',mm.index,format_func=lambda i:f"{mm.loc[i,'date']} · {mm.loc[i,'home']} vs {mm.loc[i,'away']}");mr=mm.loc[midx];mid=mr.match_id
-    st.subheader(f"{mr.home} {mr.home_goals} – {mr.away_goals} {mr.away}")
-    st.caption('Regulation-time score; extra time and penalty shoot-outs excluded.')
+    st.markdown(f'<div class="bts-scoreboard"><div class="bts-kicker">EURO 2024 · FINAL REGULATION SCORE</div>'
+                f'<div class="bts-score-grid"><div class="bts-team">{escape(str(mr.home))}</div>'
+                f'<div class="bts-score">{escape(str(mr.home_goals))} – {escape(str(mr.away_goals))}</div>'
+                f'<div class="bts-team">{escape(str(mr.away))}</div></div>'
+                '<p class="bts-footnote">Regulation time only · extra time and penalty shoot-outs excluded</p></div>',unsafe_allow_html=True)
     cc=curve[curve.match_id==mid].sort_values(['minute','index']);ee=events[events.match_id==mid]
     fig=go.Figure()
-    for key,label,color in [('home_win',mr.home,'#20998f'),('draw','Draw','#939ca5'),('away_win',mr.away,'#d78044')]:
-        fig.add_trace(go.Scatter(x=cc.minute,y=cc[key]*100,name=label,line=dict(color=color,width=2),mode='lines'))
+    for key,label,color in [('home_win',mr.home,'#6DE4C7'),('draw','Draw','#B3C2CF'),('away_win',mr.away,'#E3AE61')]:
+        fig.add_trace(go.Scatter(x=cc.minute,y=cc[key]*100,name=label,line=dict(color=color,width=2.8),mode='lines'))
     for t in ee.loc[ee.is_goal.astype(str).str.strip().str.lower().isin(['true','1','1.0']),'minute'].unique():fig.add_vline(x=float(t),line_width=1,line_dash='dot',line_color='gray')
-    fig.update_layout(xaxis_title='Nominal match minute',yaxis_title='Estimated probability (%)',yaxis_range=[0,100],height=430,hovermode='x unified',legend_orientation='h',margin=dict(t=15));st.plotly_chart(fig,use_container_width=True)
+    fig.update_layout(xaxis_title='Nominal match minute',yaxis_title='Estimated probability (%)',yaxis_range=[0,100],height=430,hovermode='x unified',legend_orientation='h',margin=dict(t=15));show_chart(fig)
     st.caption('Dotted lines mark goals. Actions in added time are shown at minute 45 or 90. Probability is an estimate, not the known final outcome.')
     st.caption('The model has no pre-match team-strength or player-identity inputs. At kick-off both teams receive the same win probability. Later differences come from observed match state.')
     a,b=st.columns(2)
@@ -617,6 +737,7 @@ with replay_tab:
         col.dataframe(zz.rename(columns={'wpa':'WPA (pp)'}).round(2),hide_index=True,use_container_width=True)
 
 with methodology_tab:
+    section_label('06 / Model validation')
     st.header('Is the model reliable?')
     st.caption('New to Accuracy, Log loss or Brier score? See Metrics guide for plain-English definitions and examples.')
     st.write('Training: World Cups 2018 and 2022 and Euro 2020. Test: Euro 2024 only. Each training/evaluation row is a five-minute snapshot before the final regulation-time result. No final-match statistics enter the features.')
@@ -634,7 +755,7 @@ with methodology_tab:
     with st.expander('Understand the evaluation metrics'):
         guide_table({k:MODEL_GUIDE[k] for k in ['Baseline','Accuracy','Log loss','Brier score (multiclass)','Calibration']})
     if evals['enhanced']['log_loss']>=evals['baseline']['log_loss']:st.warning('The enhanced model did not beat the score/time baseline on held-out log loss. Treat action rankings as exploratory; do not claim improved prediction.')
-    c=d['calibration'];fig=go.Figure();fig.add_trace(go.Scatter(x=[0,1],y=[0,1],name='Perfect calibration',line=dict(dash='dot')));fig.add_trace(go.Scatter(x=c.predicted,y=c.observed,mode='lines+markers',name='Enhanced model',text=c.n,hovertemplate='Predicted %{x:.2f}<br>Observed %{y:.2f}<br>States %{text}<extra></extra>'));fig.update_layout(xaxis_title='Mean estimated home-side win probability',yaxis_title='Observed home-side win frequency',xaxis_range=[0,1],yaxis_range=[0,1],height=360,margin=dict(t=10));st.plotly_chart(fig,use_container_width=True)
+    c=d['calibration'];fig=go.Figure();fig.add_trace(go.Scatter(x=[0,1],y=[0,1],name='Perfect calibration',line=dict(dash='dot',color='#B3C2CF',width=2)));fig.add_trace(go.Scatter(x=c.predicted,y=c.observed,mode='lines+markers',name='Enhanced model',line=dict(color=MINT,width=3),marker=dict(size=8),text=c.n,hovertemplate='Predicted %{x:.2f}<br>Observed %{y:.2f}<br>States %{text}<extra></extra>'));fig.update_layout(xaxis_title='Mean estimated home-side win probability',yaxis_title='Observed home-side win frequency',xaxis_range=[0,1],yaxis_range=[0,1],height=360,margin=dict(t=10));show_chart(fig)
     st.subheader('Prediction quality vs. action valuation')
     st.write('Predicting the match outcome and estimating the value of an individual action are different tasks. Better held-out prediction does not establish that the signed event attributions are valid causal effects.')
     audit=action_diagnostics(events)
